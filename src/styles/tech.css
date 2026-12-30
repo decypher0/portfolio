@@ -1,0 +1,208 @@
+/* Tech view. Every class starts with "tv-". Colours and type match the landing page. */
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('../assets/journey/familjen-grotesk.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.tv {
+  --bg: #17153a;
+  --panel: #201e4b;
+  --line: #37346b;
+  --ink: #f0eff8;
+  --soft: #b0add2;
+  --accent: #b9a8ff;
+  --fill: #5b34e6;
+  --ok: #7fe0b0;
+  --bad: #ff9d9d;
+  --num: #ffcb94;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+  --top: 4rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  color-scheme: dark;
+  display: grid;
+  grid-template: var(--top) 1fr / 13rem minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.55 'Familjen Grotesk', 'Segoe UI', sans-serif;
+}
+.tv[data-theme='light'] {
+  --bg: #f0eff8;
+  --panel: #ffffff;
+  --line: #d3d0e8;
+  --ink: #17153a;
+  --soft: #56537a;
+  --accent: #5b34e6;
+  --ok: #0b6e47;
+  --bad: #b3202c;
+  --num: #8f4300;
+  color-scheme: light;
+}
+html[data-view='tech'] body { background: #17153a; }
+html[data-view='tech'] body:has(.tv[data-theme='light']) { background: #f0eff8; }
+
+.tv h1, .tv h2, .tv h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+.tv p, .tv li { text-wrap: pretty; }
+.tv ul, .tv ol { list-style: none; }
+.tv a { color: var(--accent); }
+.tv a:hover { text-decoration: underline; }
+.tv button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.tv input { font: 1rem/1.4 var(--mono); color: var(--ink); background: transparent; border: 0; min-width: 0; }
+.tv input::placeholder { color: var(--soft); opacity: 0.75; }
+.tv code { font: 0.9em var(--mono); overflow-wrap: anywhere; }
+.tv :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.tv-soft { color: var(--soft); }
+.tv-lead { font-size: 1.1875rem; }
+.tv-get { color: var(--ok); font: 600 0.8125rem var(--mono); }
+.tv-ok { color: var(--ok); }
+.tv-bad { color: var(--bad); }
+.tv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tv .tv-btn { padding: 0.6rem 1.4rem; border-radius: 999px; background: var(--fill); color: #fff; font-weight: 600; }
+.tv .tv-btn:hover { background: #6d48f0; }
+.tv .tv-btn:disabled { opacity: 0.6; cursor: default; }
+
+/* Frame */
+.tv-top {
+  grid-column: 1 / -1; position: sticky; top: 0; z-index: 10; height: var(--top);
+  display: flex; align-items: center; gap: 1.5rem; padding-right: var(--gutter);
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.tv .tv-name { width: 13rem; margin-right: calc(var(--gutter) - 1.5rem); padding-left: 1.5rem; text-align: left; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.01em; }
+.tv-modes { display: flex; gap: 1.75rem; height: 100%; margin-right: auto; }
+.tv .tv-modes button { color: var(--soft); white-space: nowrap; }
+.tv .tv-modes button:hover, .tv .tv-side button:hover { color: var(--ink); }
+.tv .tv-modes button[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -3px var(--accent); }
+.tv-plain { white-space: nowrap; }
+.tv .tv-theme { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.75rem; font-size: 1.2rem; }
+.tv-side { position: sticky; top: var(--top); align-self: start; height: calc(100vh - var(--top)); padding: 2.5rem 0.75rem; border-right: 1px solid var(--line); }
+.tv .tv-side button { display: block; width: 100%; padding: 0.6rem 0.75rem; border-radius: 8px; text-align: left; color: var(--soft); font: 0.9375rem var(--mono); }
+.tv .tv-side button[aria-current] { background: var(--panel); color: var(--ink); }
+.tv-main { padding: 0 var(--gutter) 6rem; max-width: 80rem; }
+
+/* Profile */
+.tv-hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(15rem, 27vw, 23rem); gap: 2.5rem clamp(2rem, 4vw, 4rem); padding: 3.5rem 0 2.5rem; align-items: center; }
+.tv-hero h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); letter-spacing: -0.045em; line-height: 1; }
+.tv-role { margin: 0.5rem 0 1.5rem; font-size: 1.5rem; color: var(--accent); letter-spacing: -0.01em; }
+.tv-hero .tv-lead { max-width: 62ch; }
+.tv-hero img { width: 100%; height: auto; clip-path: inset(3% round 14px); scale: 1.06; } /* trims the frame baked into the photo */
+.tv-term { grid-column: 1 / -1; padding: 1.25rem 1.5rem 0.5rem; border-radius: 12px; background: var(--panel); font: 0.9375rem/1.7 var(--mono); }
+.tv-term-body { max-height: 15rem; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tv-term-command { margin-top: 0.6rem; }
+.tv-term-command::before { content: '$ '; color: var(--ok); }
+.tv-term-hints { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.tv .tv-term-hints button { padding: 0.5rem 0; color: var(--accent); }
+.tv .tv-term-hints button:hover { text-decoration: underline; }
+.tv-term form { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.35rem; border-top: 1px solid var(--line); }
+.tv-term label { color: var(--ok); }
+.tv .tv-term input { flex: 1; padding: 0.7rem 0; outline: none; }
+.tv-term form:focus-within { border-color: var(--accent); }
+
+.tv-section { scroll-margin-top: var(--top); }
+section.tv-section { padding-top: 5rem; }
+.tv-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; padding-bottom: 1.25rem; }
+.tv-section-head h2 { font-size: 2.25rem; letter-spacing: -0.035em; }
+.tv .tv-link { padding: 0.5rem 0; color: var(--accent); font: 0.9375rem var(--mono); }
+.tv .tv-link:hover { text-decoration: underline; }
+
+/* One rhythm for all content: label on the left, detail on the right. */
+.tv-rows > div, .tv-entry { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0.25rem 2.5rem; border-top: 1px solid var(--line); }
+.tv-rows > div { padding: 0.9rem 0; }
+.tv-rows dt { font-weight: 600; }
+.tv-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+.tv-inline { display: flex; flex-wrap: wrap; gap: 0.15rem 1.6rem; }
+.tv-entry { padding: 1.75rem 0 2.25rem; }
+.tv-entry h3 { margin-bottom: 0.35rem; font-size: 1.3125rem; }
+.tv-entry ul:not(.tv-inline) { display: grid; gap: 0.7rem; max-width: 70ch; color: var(--soft); }
+.tv-entry .tv-lead { max-width: 60ch; margin-bottom: 0.9rem; }
+.tv-entry strong { color: var(--ink); font-weight: 600; }
+.tv-stack { margin-top: 1.1rem; color: var(--accent); font: 0.875rem/1.7 var(--mono); }
+
+/* JSON */
+.tv-json { font: 0.875rem/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.tv-j-key { color: var(--accent); }
+.tv-j-num { color: var(--num); }
+
+/* Client */
+.tv-client { padding-top: 2rem; }
+.tv-url { display: flex; align-items: center; gap: 1rem; padding: 0.4rem 0.4rem 0.4rem 1.4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.tv-url:focus-within { border-color: var(--accent); }
+.tv .tv-url input { flex: 1; outline: none; }
+.tv-params { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem 2rem; padding: 1.25rem 1.4rem 0; }
+.tv-params label { display: grid; align-content: space-between; color: var(--soft); }
+.tv-params code, .tv-doc-param code { margin-right: 0.35rem; color: var(--accent); }
+.tv .tv-params input, .tv .tv-doc-param input { width: 100%; padding: 0.6rem 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+
+.tv-trip { display: flex; padding: 2.25rem 0 1.75rem; }
+.tv-trip li { position: relative; flex: 1; padding-top: 1.5rem; text-align: center; color: var(--soft); font-size: 0.9375rem; transition: color 0.15s; }
+.tv-trip li::before { content: ''; position: absolute; z-index: 1; top: 0; left: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--line); transition: background 0.15s; }
+.tv-trip li + li::after { content: ''; position: absolute; top: 6px; right: 50%; width: 100%; height: 2px; background: var(--line); transition: background 0.15s; }
+.tv-trip .out, .tv-trip .done { color: var(--ink); }
+.tv-trip li.out::before, .tv-trip li.out::after { background: var(--accent); }
+.tv-trip li.done::before, .tv-trip li.done::after { background: var(--ok); }
+
+.tv-response { border-radius: 12px; background: var(--panel); }
+.tv-response-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; padding: 0 1.5rem; border-bottom: 1px solid var(--line); }
+.tv-tabs { display: flex; gap: 1.5rem; }
+.tv .tv-tabs button { padding: 0.75rem 0; color: var(--soft); }
+.tv .tv-tabs button[aria-pressed='true'] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px var(--accent); }
+.tv-response-bar p { display: flex; gap: 1.25rem; padding: 0.6rem 0; color: var(--soft); font: 0.875rem var(--mono); }
+.tv-response-body { min-height: 24rem; padding: 1.5rem; }
+.tv-preview > h3 { margin-bottom: 0.75rem; font-size: 1.3125rem; }
+.tv-preview > .tv-lead { max-width: 65ch; margin-bottom: 1.5rem; }
+.tv-preview .tv-entry:first-child, .tv-preview > .tv-rows:first-child > :first-child { padding-top: 0; border-top: 0; }
+
+/* Docs */
+.tv-doc-intro { display: grid; gap: 0.75rem; padding: 3.5rem 0 3rem; }
+.tv-doc-intro h1 { font-size: clamp(2.5rem, 4vw, 3.5rem); letter-spacing: -0.04em; }
+.tv-doc { scroll-margin-top: var(--top); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem 3.5rem; align-items: start; padding: 2.75rem 0; border-top: 1px solid var(--line); }
+.tv-doc h2 { font-size: 2rem; letter-spacing: -0.03em; }
+.tv-doc-path { margin: 0.4rem 0 1rem; font: 0.9375rem var(--mono); }
+.tv-doc h3 { margin: 1.75rem 0 0.75rem; font-size: 1.0625rem; letter-spacing: 0; }
+.tv-doc-param { display: grid; margin-bottom: 1.25rem; }
+.tv-doc .tv-btn { margin-top: 1.25rem; }
+.tv-doc .tv-doc-param + .tv-btn { margin-top: 0; }
+.tv-fields div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-top: 1px solid var(--line); font: 0.875rem/1.6 var(--mono); }
+.tv-fields dd { color: var(--soft); text-align: right; }
+.tv-doc-response { border-radius: 12px; background: var(--panel); }
+.tv-doc-response figcaption { display: flex; justify-content: space-between; padding: 0.75rem 1.5rem; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+.tv-doc-response .tv-json { max-height: 34rem; overflow-y: auto; padding: 1.25rem 1.5rem; }
+
+@media (max-width: 1100px) {
+  .tv-rows > div, .tv-entry { grid-template-columns: 11rem minmax(0, 1fr); }
+  .tv-doc { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Below this the side menu becomes a sticky row under the tabs. */
+@media (max-width: 860px) {
+  .tv { display: block; }
+  .tv-top { position: static; height: auto; flex-wrap: wrap; gap: 0 1rem; padding: 0.5rem var(--gutter) 0; border-bottom: 0; }
+  .tv .tv-name { width: auto; margin-right: auto; padding: 0.4rem 0; }
+  .tv-modes { order: 1; width: 100%; height: 3rem; justify-content: space-between; }
+  .tv-side { z-index: 10; top: 0; display: flex; justify-content: space-between; height: auto; padding: 0 var(--gutter); background: var(--bg); border: 0; border-block: 1px solid var(--line); }
+  .tv .tv-side button { width: auto; padding: 0.85rem 0; border-radius: 0; font-size: 0.875rem; }
+  .tv .tv-side button[aria-current] { background: none; box-shadow: inset 0 -2px var(--accent); }
+  .tv-section, .tv-doc { scroll-margin-top: 3rem; }
+}
+
+@media (max-width: 640px) {
+  .tv-hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-top: 1.75rem; }
+  .tv-hero img { order: -1; aspect-ratio: 1.15; object-fit: cover; object-position: 50% 15%; }
+  .tv-lead { font-size: 1.125rem; }
+  .tv-rows > div, .tv-entry { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  .tv-entry header { margin-bottom: 0.75rem; }
+  .tv-section-head h2 { font-size: 2rem; }
+  .tv-term { padding-inline: 1.1rem; font-size: 0.8125rem; }
+  .tv-url { gap: 0.6rem; padding-left: 1rem; }
+  .tv .tv-url .tv-btn { padding-inline: 1.1rem; }
+  .tv-trip li { font-size: 0.8125rem; }
+  .tv-params { padding-inline: 0.25rem; }
+  .tv-response-bar, .tv-response-body { padding-inline: 1rem; }
+  .tv-json { font-size: 0.8125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv *, .tv *::before, .tv *::after { transition: none !important; }
+}

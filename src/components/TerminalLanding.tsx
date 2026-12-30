@@ -1,226 +1,80 @@
-import { useState, useEffect, useRef } from 'react';
-import { useViewMode } from '../context/ViewModeContext';
+import { FormEvent, useEffect, useRef, useState } from 'react';
+import { EndpointId, endpoints, parseUrl } from '../api/endpoints';
 
-interface TerminalLine {
-  id: string;
-  text: string;
-  isCommand?: boolean;
+interface Props {
+  goTo: (id: EndpointId) => void;
+  openClient: (id: EndpointId) => void;
+  openDocs: () => void;
 }
 
-export default function TerminalLanding() {
-  const { setMode } = useViewMode();
-  const [history, setHistory] = useState<TerminalLine[]>([]);
+const HELP = [
+  ...endpoints.map((e, i) => `${i + 1}  ${e.id.padEnd(12)}go to ${e.title.toLowerCase()}`),
+  '   curl <path>  open it in the API client',
+  '   docs         open the API docs',
+  '   clear        empty this terminal',
+];
+
+export default function TerminalLanding({ goTo, openClient, openDocs }: Props) {
+  const [lines, setLines] = useState<{ text: string; command?: boolean }[]>([
+    { text: "Hey, I am Gaurav. Thanks for visiting. Type 'help', or try one of these:" },
+  ]);
   const [input, setInput] = useState('');
-  const [typingText, setTypingText] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
 
-  const welcomeMessage = "> Hey, I am Gaurav. Thanks for visiting. Type 'help' or 'Hi' for options.";
+  useEffect(() => {
+    if (body.current) body.current.scrollTop = body.current.scrollHeight;
+  }, [lines]);
 
-  // Syntax highlighting logic
-  const formatTerminalText = (text: string) => {
-    if (!text) return null;
-    
-    // Split text by matching exactly our target keywords while capturing them
-    const parts = text.split(/(Gaurav|'help'|'Hi'|>)/g);
-    
-    return parts.map((part, index) => {
-      if (!part) return null;
-      if (part === 'Gaurav') return <span key={index} style={{ color: 'var(--accent-color)' }}>{part}</span>;
-      if (part === "'help'" || part === "'Hi'") return <span key={index} style={{ color: 'var(--term-keyword)' }}>{part}</span>;
-      if (part === '>') return <span key={index} style={{ color: 'var(--term-prompt)' }}>{part}</span>;
-      return <span key={index} style={{ color: 'var(--term-text)' }}>{part}</span>;
-    });
+  const run = (raw: string) => {
+    const command = raw.trim();
+    if (!command) return;
+    setInput('');
+    const [name, arg = ''] = command.toLowerCase().split(/\s+/);
+    const print = (...out: string[]) =>
+      setLines((l) => [...l, { text: command, command: true }, ...out.map((text) => ({ text }))]);
+
+    if (name === 'clear') return setLines([]);
+    if (name === 'help' || name === 'hi') return print(...HELP);
+    if (name === 'docs') return openDocs();
+    if (name === 'curl') {
+      const target = endpoints.find((e) => e.path === parseUrl(arg).path);
+      return target ? openClient(target.id) : print(`curl: no endpoint at ${arg || '(empty)'}`);
+    }
+    const target = endpoints.find((e, i) => e.id === name || String(i + 1) === name || (name === 'about' && e.id === 'profile'));
+    if (!target) return print(`${name}: command not found. Type 'help' for options.`);
+    print(`Opening ${target.title.toLowerCase()}`);
+    goTo(target.id);
   };
 
-  // Initial typing effect
-  useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      setTypingText(welcomeMessage.substring(0, i));
-      i++;
-      if (i > welcomeMessage.length) {
-        clearInterval(interval);
-      }
-    }, 40);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  // Auto-scroll to bottom of terminal
-  useEffect(() => {
-    if (containerRef.current) {
-      containerRef.current.scrollTop = containerRef.current.scrollHeight;
-    }
-  }, [history, typingText]);
-
-  // Keep focus on input when clicking terminal
-  const handleTerminalClick = () => {
-    inputRef.current?.focus();
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      const cmd = input.trim();
-      if (!cmd) return;
-
-      const newCommand: TerminalLine = { 
-        id: Date.now().toString(), 
-        text: `> ${cmd}`, 
-        isCommand: true 
-      };
-      
-      const newHistory = [...history, newCommand];
-      const lowerCmd = cmd.toLowerCase();
-
-      if (lowerCmd === 'help' || lowerCmd === 'hi') {
-        newHistory.push({ id: Date.now() + '1', text: "1. About" });
-        newHistory.push({ id: Date.now() + '2', text: "2. Experience" });
-        newHistory.push({ id: Date.now() + '3', text: "3. Skills" });
-        newHistory.push({ id: Date.now() + '4', text: "4. Projects" });
-        newHistory.push({ id: Date.now() + '5', text: "> Enter a number to navigate:" });
-      } else if (['1', '2', '3', '4'].includes(cmd)) {
-        // Handle navigation
-        setMode('plain');
-        const sectionMap: Record<string, string> = {
-          '1': 'about',
-          '2': 'experience',
-          '3': 'skills',
-          '4': 'projects'
-        };
-        
-        setTimeout(() => {
-          document.getElementById(sectionMap[cmd])?.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-        return;
-      } else {
-        newHistory.push({ 
-          id: Date.now() + 'err', 
-          text: "> Command not found. Type 'help' for options." 
-        });
-      }
-
-      setHistory(newHistory);
-      setInput('');
-    }
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    run(input);
   };
 
   return (
-    <div 
-      className="terminal-landing-container" 
-      onClick={handleTerminalClick}
-      style={{
-        flex: 1,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 'clamp(1rem, 4vw, 2rem)'
-      }}
-    >
-      <div 
-        className="terminal-window"
-        style={{
-          width: '100%',
-          maxWidth: '800px',
-          height: '60vh',
-          background: 'var(--term-bg)',
-          borderRadius: '10px',
-          boxShadow: 'var(--shadow-terminal)',
-          border: '2px solid var(--term-border)',
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden',
-          fontFamily: 'var(--font-mono)'
-        }}
-      >
-        {/* Terminal Header */}
-        <div 
-          className="terminal-header"
-          style={{
-            background: 'var(--term-header)',
-            padding: '0.75rem 1rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            borderBottom: '1px solid var(--term-border)'
-          }}
-        >
-          <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#ff5f56' }}></div>
-          <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#ffbd2e' }}></div>
-          <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#27c93f' }}></div>
-          <div style={{ flex: 1, textAlign: 'center', color: 'var(--term-text)', fontSize: '0.8rem', letterSpacing: '0.5px', opacity: 0.7 }}>
-            bash - gaurav_habad
-          </div>
-        </div>
-
-        {/* Terminal Body */}
-        <div 
-          ref={containerRef}
-          className="terminal-body"
-          style={{
-            padding: '1.5rem',
-            flex: 1,
-            overflowY: 'auto',
-            color: 'var(--term-text)',
-            fontSize: '1rem',
-            lineHeight: 1.6
-          }}
-        >
-          <div style={{ marginBottom: '1rem' }}>
-            {formatTerminalText(typingText)}
-            {typingText.length < welcomeMessage.length && (
-              <span className="logo-cursor" style={{ background: 'var(--term-text)' }}></span>
-            )}
-          </div>
-
-          {/* History Output */}
-          {history.map(line => (
-            <div 
-              key={line.id} 
-              style={{ 
-                marginBottom: line.isCommand ? '1rem' : '0.2rem',
-                color: line.isCommand ? 'var(--term-command)' : 'var(--term-text)',
-                marginTop: line.isCommand ? '1.5rem' : '0',
-                fontWeight: line.isCommand ? 500 : 400
-              }}
-            >
-              {line.isCommand ? (
-                <>
-                  <span style={{ color: 'var(--term-prompt)', marginRight: '0.5rem' }}>{'>'}</span>
-                  {line.text.replace('> ', '')}
-                </>
-              ) : formatTerminalText(line.text)}
-            </div>
-          ))}
-
-          {/* Active Input Line */}
-          {typingText.length === welcomeMessage.length && (
-            <div style={{ display: 'flex', alignItems: 'center', marginTop: '1rem' }}>
-              <span style={{ color: 'var(--term-prompt)', marginRight: '0.5rem' }}>$</span>
-              <input
-                ref={inputRef}
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleKeyDown}
-                autoFocus
-                autoComplete="off"
-                spellCheck="false"
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  outline: 'none',
-                  color: 'var(--term-text)',
-                  fontFamily: 'inherit',
-                  fontSize: 'inherit',
-                  flex: 1
-                }}
-              />
-            </div>
-          )}
-        </div>
+    <div className="tv-term">
+      <div className="tv-term-body" ref={body} aria-live="polite">
+        {lines.map((line, i) => (
+          <div key={i} className={line.command ? 'tv-term-command' : undefined}>{line.text}</div>
+        ))}
       </div>
+      <div className="tv-term-hints">
+        {['experience', 'curl /v1/projects', 'help'].map((c) => (
+          <button key={c} onClick={() => run(c)}>{c}</button>
+        ))}
+      </div>
+      <form onSubmit={submit}>
+        <label htmlFor="terminal-input">$</label>
+        <input
+          id="terminal-input"
+          aria-label="Terminal command"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck="false"
+        />
+      </form>
     </div>
   );
 }
