@@ -88,8 +88,26 @@ html[data-view='landing'] body, html[data-view='plain'] body { background: #f0ef
 .jr-dot-on { fill: currentColor; transform: scale(1.35); }
 
 .jr-mini { position: absolute; left: 0; top: 0; z-index: 2; width: 0; height: 0; color: var(--ink); pointer-events: none; }
-.jr-mini-svg { position: absolute; width: 84px; height: 84px; left: -42px; top: -42px; opacity: 0; transform: scale(0.4); transition: opacity 0.2s, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
-.jr-mini-on .jr-mini-svg { opacity: 1; transform: none; }
+.jr-buddy {
+  position: absolute; width: 110px; height: 165px; left: -55px; top: -165px; overflow: visible;
+  opacity: 0; transform: scale(0.4); transform-origin: 50% 100%;
+  transition: opacity 0.2s, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.jr-mini-on .jr-buddy { opacity: 1; transform: none; }
+.jr-mini-on .jr-body { pointer-events: auto; cursor: pointer; }
+.jr-deck { fill: currentColor; stroke: var(--paper); stroke-width: 3; }
+.jr-leg, .jr-arm { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.jr-leg { stroke: #2c2867; stroke-width: 12; }
+.jr-arm { stroke: #c18b4c; stroke-width: 10.5; }
+.jr-shoe { fill: #fff; stroke: #17153a; stroke-width: 1.8; stroke-linejoin: round; }
+/* A paper-coloured edge keeps him readable where the lines pass behind. */
+.jr-halo * { stroke: var(--paper); stroke-width: 7; stroke-linejoin: round; }
+.jr-halo .jr-leg { stroke-width: 18; }
+.jr-halo .jr-arm { stroke-width: 16.5; }
+.jr-things > * { visibility: hidden; }
+.jr-things > [visibility='visible'] { visibility: visible; }
+.jr-thread { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.jr-code { font: 600 17px ui-monospace, Menlo, Consolas, monospace; fill: #5b34e6; text-anchor: middle; }
 .jr-blink { transform-box: fill-box; transform-origin: center; animation: jr-blink 5s infinite; }
 @keyframes jr-blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.1); } }
 
@@ -159,7 +177,7 @@ html[data-view='landing'] body, html[data-view='plain'] body { background: #f0ef
   .jr-hero-lead { font-size: 1.5rem; margin-bottom: 0.6rem; }
   .jr-hero .jr-cutout { --d: min(72vw, 38vh); order: 2; align-self: center; margin-top: 1.5rem; }
 
-  .jr-mini-svg { width: 46px; height: 46px; left: -23px; top: -23px; }
+  .jr-buddy { width: 57.33px; height: 86px; left: -28.67px; top: -86px; }
   .jr-lines path { stroke-width: 4; }
   .jr-dot { r: 6px; stroke-width: 4; }
 
@@ -177,5 +195,5 @@ html[data-view='landing'] body, html[data-view='plain'] body { background: #f0ef
 @media (prefers-reduced-motion: reduce) {
   .jr-blink { animation: none; }
   .jr-race-bars b { animation: none; transform: scaleX(1); }
-  .jr-dot, .jr-mini-svg { transition: none; }
+  .jr-dot, .jr-buddy { transition: none; }
 }
