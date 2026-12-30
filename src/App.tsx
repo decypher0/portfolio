@@ -188,6 +188,7 @@ function App() {
               API Docs
             </button>
           </nav>
+          <a href="#plain" style={{ padding: '0 1rem', whiteSpace: 'nowrap' }}>Plain view</a>
           <button
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '0 1rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center' }}
