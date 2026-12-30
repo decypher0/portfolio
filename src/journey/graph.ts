@@ -10,7 +10,14 @@ export interface Graph {
   lines: { d: string; color: string }[];
   dots: Dot[];
   route: Segment[];
+  scenes: { y: number; name: string }[];
+  wide: boolean;
+  reach: number;      // from a branch to the main line, in the character's own units
+  clearance: number;  // how far below the photo the character first appears
 }
+
+/** Must match the .jr-buddy sizes in journey.css, which are 150 units tall. */
+const BUDDY_SCALE = { wide: 165 / 150, narrow: 86 / 150 };
 
 export const COLORS: Record<string, string> = {
   main: '#17153a',
@@ -94,5 +101,14 @@ export function buildGraph(root: HTMLElement): Graph | null {
     };
   });
 
-  return { width, height, start, end, lines, dots, route };
+  const scenes = Array.from(root.querySelectorAll<HTMLElement>('[data-scene]')).map((el) => {
+    const isSection = el.tagName === 'SECTION';
+    return { name: el.dataset.scene!, y: el.getBoundingClientRect().top - top + (isSection ? bend * 0.7 : 0) };
+  });
+  const scale = wide ? BUDDY_SCALE.wide : BUDDY_SCALE.narrow;
+
+  return {
+    width, height, start, end, lines, dots, route, scenes, wide,
+    reach: spread / scale, clearance: 150 * scale + 10,
+  };
 }

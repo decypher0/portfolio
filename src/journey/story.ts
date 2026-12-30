@@ -35,17 +35,21 @@ export const work = {
   ],
 };
 
-export const projects: Record<string, { headline: string; text: string }> = {
+// scene is what the character does beside it: see chapters in poses.ts.
+export const projects: Record<string, { headline: string; text: string; scene: string }> = {
   'proj-2': {
     headline: 'Moving insurance claims along',
+    scene: 'umbrella',
     text: 'A platform that handles more than 10,000 claims a month. Each claim now takes 40% less time to process, and the service is up 99.95% of the time.',
   },
   'proj-1': {
     headline: 'Giving schools their time back',
+    scene: 'teach',
     text: 'Admissions, payments and attendance in one place, for 3 institutions and more than 5,000 people a month. It saves 60 hours of manual work every week.',
   },
   'proj-3': {
     headline: 'A marketplace for used cars',
+    scene: 'drive',
     text: 'I built the engine behind the site and the admin area where the cars on sale are managed.',
   },
 };

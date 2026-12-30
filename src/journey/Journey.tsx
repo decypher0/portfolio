@@ -1,18 +1,18 @@
 import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { experienceData, profileData, projectsData, skillsData } from '../api/data';
 import Cutout from './Cutout';
-import MiniMe from './MiniMe';
+import Buddy, { Ride } from './Buddy';
 import { Graph, Lane, buildGraph, xAt } from './graph';
 import { education, projectOrder, projects, skillsInPlainWords, work } from './story';
 
 const job = experienceData[0];
 const orderedProjects = projectOrder.flatMap((id) => projectsData.filter((p) => p.id === id));
 
-function Branch({ name, label, lane, year, children }: {
-  name: string; label: string; lane: Lane; year?: string; children: ReactNode;
+function Branch({ name, label, lane, scene, year, children }: {
+  name: string; label: string; lane: Lane; scene: string; year?: string; children: ReactNode;
 }) {
   return (
-    <section className={`jr-branch jr-lane-${lane} jr-is-${name}`} data-branch={name} data-lane={lane}>
+    <section className={`jr-branch jr-lane-${lane} jr-is-${name}`} data-branch={name} data-lane={lane} data-scene={scene}>
       <div className="jr-content">
         <p className="jr-label">{label}</p>
         {children}
@@ -40,6 +40,7 @@ export default function Journey() {
   const root = useRef<HTMLDivElement>(null);
   const reveal = useRef<SVGRectElement>(null);
   const mini = useRef<HTMLDivElement>(null);
+  const ride = useRef<Ride>({ chapter: 'hello', side: 1, wide: true, reach: 170, visible: false, y: 0 });
   const contact = useRef<HTMLElement>(null);
   const [graph, setGraph] = useState<Graph | null>(null);
 
@@ -70,7 +71,12 @@ export default function Journey() {
         const at = xAt(graph.route, y);
         mini.current.style.transform = `translate(${at.x}px, ${y}px)`;
         mini.current.style.color = at.color;
-        mini.current.classList.toggle('jr-mini-on', y > graph.start + 50);
+        const visible = y > graph.start + graph.clearance;
+        mini.current.classList.toggle('jr-mini-on', visible);
+        const chapter = graph.scenes.filter((s) => s.y <= y).pop()?.name ?? 'hello';
+        // The free space is on the far side of the text, which is where the tricks happen.
+        const side = graph.wide && at.x <= graph.width / 2 ? 1 : -1;
+        ride.current = { chapter, side, wide: graph.wide, reach: graph.reach, visible, y };
       }
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -99,7 +105,7 @@ export default function Journey() {
           ))}
         </svg>
       )}
-      <div className="jr-mini" ref={mini}><MiniMe /></div>
+      <div className="jr-mini" ref={mini}><Buddy ride={ride} /></div>
 
       <main>
         <section className="jr-hero">
@@ -111,19 +117,19 @@ export default function Journey() {
           </div>
         </section>
 
-        <Branch name="education" label="Education" lane="left" year={education.start.year}>
+        <Branch name="education" label="Education" lane="left" scene="read" year={education.start.year}>
           <div data-commit>
             <h2>{education.start.title}</h2>
             <p className="jr-when">{education.start.when}</p>
           </div>
-          <div data-commit>
+          <div data-commit data-scene="graduate">
             <h3>{education.end.title}</h3>
             <p className="jr-when">{education.end.when}</p>
             <p>{education.end.text}</p>
           </div>
         </Branch>
 
-        <Branch name="work" label="Work" lane="right" year={work.year}>
+        <Branch name="work" label="Work" lane="right" scene="type" year={work.year}>
           <div data-commit>
             <h2>I joined {job.company}</h2>
             <p className="jr-when">{job.role}, {job.period.replace(' - ', ' to ').replace('Present', 'today')}</p>
@@ -139,7 +145,7 @@ export default function Journey() {
         </Branch>
 
         {orderedProjects.map((p) => (
-          <Branch key={p.id} name="projects" label="Project" lane="left" year={p.date?.split(' ').pop()}>
+          <Branch key={p.id} name="projects" label="Project" lane="left" scene={projects[p.id].scene} year={p.date?.split(' ').pop()}>
             <div data-commit>
               <h2>{projects[p.id].headline}</h2>
               <p className="jr-when">{p.title}{p.date && `, ${p.date}`}</p>
@@ -148,7 +154,7 @@ export default function Journey() {
           </Branch>
         ))}
 
-        <Branch name="work" label="Work" lane="right">
+        <Branch name="work" label="Work" lane="right" scene="juggle">
           <div data-commit>
             <h2>The tools I work with</h2>
             <dl className="jr-skills">
@@ -162,14 +168,14 @@ export default function Journey() {
           </div>
         </Branch>
 
-        <Branch name="learning" label="Learning now" lane="left">
+        <Branch name="learning" label="Learning now" lane="left" scene="robot">
           <div data-commit>
             <h2>Next up, AI</h2>
             <p>I'm learning AI and machine learning, so the systems I build can do more of the thinking.</p>
           </div>
         </Branch>
 
-        <section className="jr-today" ref={contact}>
+        <section className="jr-today" ref={contact} data-scene="hello">
           <div className="jr-today-node" data-today />
           <h2>That brings us to today.</h2>
           <p>If you'd like to talk about a role, I'd be glad to hear from you.</p>
