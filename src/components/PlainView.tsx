@@ -39,7 +39,7 @@ export default function PlainView({ profile, skills, experience, projects, loadi
       
       {/* About Section - Left 50% */}
       <section id="about" className="w-full min-h-screen flex flex-col justify-center bg-transparent">
-        <div className="w-full md:w-3/4 mr-auto p-8 rounded-r-xl md:rounded-xl relative z-10 break-words box-border" style={{ backgroundColor: 'var(--bg-color)' }}>
+        <div className="w-full md:w-3/4 mr-auto p-4 md:p-8 rounded-r-xl md:rounded-xl relative z-10 break-words box-border" style={{ backgroundColor: 'var(--bg-color)' }}>
           <h2 className="section-title">about</h2>
           {loading ? (
               <div>
@@ -69,7 +69,7 @@ export default function PlainView({ profile, skills, experience, projects, loadi
 
       {/* Experience Section - Right 50% */}
       <section id="experience" className="w-full min-h-screen flex flex-col justify-center bg-transparent">
-        <div className="w-full md:w-3/4 ml-auto p-8 rounded-l-xl md:rounded-xl relative z-10 break-words box-border" style={{ backgroundColor: 'var(--bg-color)' }}>
+        <div className="w-full md:w-3/4 ml-auto p-4 md:p-8 rounded-l-xl md:rounded-xl relative z-10 break-words box-border" style={{ backgroundColor: 'var(--bg-color)' }}>
           <h2 className="section-title">experience</h2>
           <div className="card-grid" style={{ gridTemplateColumns: '1fr', gap: '2rem' }}>
             {loading ? (
@@ -98,7 +98,7 @@ export default function PlainView({ profile, skills, experience, projects, loadi
 
       {/* Skills Section - Left 50% */}
       <section id="skills" className="w-full min-h-screen flex flex-col justify-center bg-transparent">
-        <div className="w-full md:w-3/4 mr-auto p-8 rounded-r-xl md:rounded-xl relative z-10 break-words box-border" style={{ backgroundColor: 'var(--bg-color)' }}>
+        <div className="w-full md:w-3/4 mr-auto p-4 md:p-8 rounded-r-xl md:rounded-xl relative z-10 break-words box-border" style={{ backgroundColor: 'var(--bg-color)' }}>
           <h2 className="section-title">skills</h2>
           <div className="card-grid" style={{ gap: '1.5rem' }}>
             {loading ? (
@@ -144,7 +144,7 @@ export default function PlainView({ profile, skills, experience, projects, loadi
 
       {/* Projects Section - Right 50% */}
       <section id="projects" className="w-full min-h-screen flex flex-col justify-center bg-transparent pb-32">
-        <div className="w-full md:w-3/4 ml-auto p-8 rounded-l-xl md:rounded-xl relative z-10 break-words box-border" style={{ backgroundColor: 'var(--bg-color)' }}>
+        <div className="w-full md:w-3/4 ml-auto p-4 md:p-8 rounded-l-xl md:rounded-xl relative z-10 break-words box-border" style={{ backgroundColor: 'var(--bg-color)' }}>
           <h2 className="section-title">projects</h2>
           <div className="card-grid" style={{ gap: '2rem' }}>
             {loading ? (

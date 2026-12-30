@@ -204,7 +204,7 @@ export default function ClientView({ profile, skills, experience, projects }: Cl
       case 'projects':
         const projs = currentData as Project[];
         return (
-           <div style={{ padding: '1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1rem', fontFamily: 'var(--font-family)' }}>
+           <div style={{ padding: '1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: '1rem', fontFamily: 'var(--font-family)' }}>
              {projs.map((proj, i) => (
                 <div key={i} style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', padding: '1rem', borderRadius: '8px' }}>
                   <h3 style={{ fontWeight: 'bold', marginBottom: '0.5rem', color: 'var(--text-heading)' }}>{proj.title} {proj.date && <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 'normal' }}>({proj.date})</span>}</h3>
@@ -233,12 +233,11 @@ export default function ClientView({ profile, skills, experience, projects }: Cl
     
     return (
       <div 
-        className={`pipeline-node ${isActive ? 'active' : ''} ${isSuccess ? 'success' : ''}`}
+        className={`pipeline-node lg:min-w-20 ${isActive ? 'active' : ''} ${isSuccess ? 'success' : ''}`}
         style={{ 
           backgroundColor: bgColor, 
           borderColor: borderColor, 
           color: textColor,
-          minWidth: '80px',
           fontWeight: 700,
           '--pulse-color': isActive ? themeColor : 'transparent',
           boxShadow: isSuccess ? '0 4px 10px rgba(16, 185, 129, 0.4)' : ''
@@ -254,7 +253,7 @@ export default function ClientView({ profile, skills, experience, projects }: Cl
     const isReverseActive = flowStep >= rStep;
     
     return (
-      <div style={{ position: 'relative', flex: 1, minWidth: '40px', height: '4px', backgroundColor: 'var(--pipe-line)', margin: '0 4px', borderRadius: '4px', overflow: 'hidden' }}>
+      <div style={{ position: 'relative', flex: 1, height: '4px', backgroundColor: 'var(--pipe-line)', margin: '0 2px', borderRadius: '4px', overflow: 'hidden' }}>
         {/* Forward Packet */}
         <div style={{
           position: 'absolute', top: 0, left: 0, height: '100%', 
@@ -280,20 +279,20 @@ export default function ClientView({ profile, skills, experience, projects }: Cl
   const renderEditableGrid = (data: {key: string, value: string, desc: string}[], handleChange: (i: number, f: string, v: string) => void) => {
     return (
       <div style={{ border: '1px solid var(--pm-border)', borderRadius: '4px', overflow: 'hidden' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 2fr', borderBottom: '1px solid var(--pm-border)', backgroundColor: 'var(--pm-sidebar)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr)', borderBottom: '1px solid var(--pm-border)', backgroundColor: 'var(--pm-sidebar)' }}>
           <div style={{ padding: '0.5rem', borderRight: '1px solid var(--pm-border)', color: 'var(--text-muted)' }}>Key</div>
           <div style={{ padding: '0.5rem', borderRight: '1px solid var(--pm-border)', color: 'var(--text-muted)' }}>Value</div>
           <div style={{ padding: '0.5rem', color: 'var(--text-muted)' }}>Description</div>
         </div>
         
         {isDevMode ? data.map((item, index) => (
-          <div key={index} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 2fr', borderBottom: index < data.length - 1 ? '1px solid var(--pm-border)' : 'none' }}>
+          <div key={index} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr)', borderBottom: index < data.length - 1 ? '1px solid var(--pm-border)' : 'none' }}>
             <input placeholder="Key" value={item.key} onChange={(e) => handleChange(index, 'key', e.target.value)} style={{ padding: '0.5rem', border: 'none', borderRight: '1px solid var(--pm-border)', background: 'transparent', color: 'inherit', outline: 'none', width: '100%' }} />
             <input placeholder="Value" value={item.value} onChange={(e) => handleChange(index, 'value', e.target.value)} style={{ padding: '0.5rem', border: 'none', borderRight: '1px solid var(--pm-border)', background: 'transparent', color: 'inherit', outline: 'none', width: '100%' }} />
             <input placeholder="Description" value={item.desc} onChange={(e) => handleChange(index, 'desc', e.target.value)} style={{ padding: '0.5rem', border: 'none', background: 'transparent', color: 'inherit', outline: 'none', width: '100%' }} />
           </div>
         )) : (
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 2fr' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr)' }}>
             <div style={{ padding: '0.5rem', borderRight: '1px solid var(--pm-border)', opacity: 0.5 }}>key</div>
             <div style={{ padding: '0.5rem', borderRight: '1px solid var(--pm-border)', opacity: 0.5 }}>value</div>
             <div style={{ padding: '0.5rem', opacity: 0.5 }}>Description</div>
@@ -304,16 +303,16 @@ export default function ClientView({ profile, skills, experience, projects }: Cl
   }
 
   return (
-    <div className="flex w-full overflow-hidden text-sm font-sans" style={{ height: 'calc(100vh - 80px)', backgroundColor: 'var(--pm-workspace)', color: 'var(--pm-text)' }}>
+    <div className="flex flex-col md:flex-row w-full md:overflow-hidden md:h-[calc(100vh-6.5rem)] text-sm font-sans" style={{ backgroundColor: 'var(--pm-workspace)', color: 'var(--pm-text)' }}>
       
       {/* Left Sidebar (Collections) */}
-      <aside className="w-64 flex-shrink-0 overflow-y-auto" style={{ backgroundColor: 'var(--pm-sidebar)', borderRight: '1px solid var(--pm-border)' }}>
+      <aside className="w-full md:w-64 flex-shrink-0 overflow-y-auto border-b md:border-b-0 md:border-r border-(--pm-border)" style={{ backgroundColor: 'var(--pm-sidebar)' }}>
         <div style={{ padding: '1rem', borderBottom: '1px solid var(--pm-border)' }}>
           <h2 style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.05em', margin: 0 }}>
             Collections
           </h2>
         </div>
-        <div style={{ padding: '0.5rem' }}>
+        <div className="grid grid-cols-2 md:block" style={{ padding: '0.5rem' }}>
           {endpoints.map(ep => {
             const isActive = activeEndpoint === ep.id;
             return (
@@ -353,10 +352,10 @@ export default function ClientView({ profile, skills, experience, projects }: Cl
       </aside>
 
       {/* Right Workspace */}
-      <main className="flex-1 flex flex-col min-w-0 overflow-y-auto" style={{ backgroundColor: 'var(--pm-workspace)', position: 'relative' }}>
+      <main className="flex-1 flex flex-col min-w-0 md:overflow-y-auto" style={{ backgroundColor: 'var(--pm-workspace)', position: 'relative' }}>
         
         {/* Top Area (URL & Send text and Mode switch) */}
-        <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--pm-border)' }}>
+        <div className="p-4 sm:p-6" style={{ borderBottom: '1px solid var(--pm-border)' }}>
           
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
              <h2 style={{ fontSize: '1.2rem', fontWeight: 600, margin: 0 }}>API Client</h2>
@@ -381,16 +380,16 @@ export default function ClientView({ profile, skills, experience, projects }: Cl
                readOnly={!isDevMode}
                value={customUrl}
                onChange={(e) => setCustomUrl(e.target.value)}
-               style={{ flex: 1, border: 'none', padding: '0 1rem', backgroundColor: isDevMode ? 'var(--pm-active)' : 'transparent', color: 'inherit', outline: 'none', fontFamily: 'var(--font-mono)' }} 
+               style={{ flex: 1, minWidth: 0, border: 'none', padding: '0 1rem', backgroundColor: isDevMode ? 'var(--pm-active)' : 'transparent', color: 'inherit', outline: 'none', fontFamily: 'var(--font-mono)' }} 
             />
             <button 
               onClick={handleSend}
               disabled={isFetching}
+              className="px-4 sm:px-8"
               style={{
                 backgroundColor: 'var(--pm-btn)',
                 color: 'white',
                 border: 'none',
-                padding: '0 2rem',
                 fontWeight: 600,
                 cursor: isFetching ? 'not-allowed' : 'pointer',
                 transition: 'background 0.2s'
@@ -403,7 +402,7 @@ export default function ClientView({ profile, skills, experience, projects }: Cl
           </div>
           
           {/* Request Pane Tabs */}
-          <div style={{ display: 'flex', gap: '2rem', marginTop: '1.5rem', borderBottom: '1px solid var(--pm-border)' }}>
+          <div className="flex gap-4 sm:gap-8" style={{ marginTop: '1.5rem', borderBottom: '1px solid var(--pm-border)' }}>
             <div onClick={() => setReqTab('Params')} style={{ paddingBottom: '0.75rem', marginBottom: '-1px', borderBottom: reqTab === 'Params' ? '2px solid var(--accent-color)' : 'none', fontWeight: reqTab === 'Params' ? 600 : 400, color: reqTab === 'Params' ? 'var(--text-main)' : 'var(--text-muted)', cursor: 'pointer' }}>Params</div>
             <div style={{ paddingBottom: '0.75rem', color: 'var(--text-muted)', cursor: 'pointer' }}>Authorization</div>
             <div onClick={() => setReqTab('Headers')} style={{ paddingBottom: '0.75rem', marginBottom: '-1px', borderBottom: reqTab === 'Headers' ? '2px solid var(--accent-color)' : 'none', fontWeight: reqTab === 'Headers' ? 600 : 400, color: reqTab === 'Headers' ? 'var(--text-main)' : 'var(--text-muted)', cursor: 'pointer' }}>Headers <span style={{ fontSize: '0.7rem', backgroundColor: 'var(--pm-active)', padding: '0 4px', borderRadius: '4px', marginLeft: '4px'}}>2</span></div>
@@ -422,7 +421,7 @@ export default function ClientView({ profile, skills, experience, projects }: Cl
           
           {/* Default Meta Bar (Hidden during chart) */}
           {!showDiagram && (
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.5rem', borderBottom: '1px solid var(--pm-border)' }}>
+            <div className="flex flex-wrap justify-between items-center gap-3 px-4 sm:px-6 py-4" style={{ borderBottom: '1px solid var(--pm-border)' }}>
               <div style={{ display: 'flex', gap: '2rem' }}>
                 <div style={{ paddingBottom: '0.2rem', borderBottom: '2px solid var(--accent-color)', fontWeight: 600, cursor: 'pointer' }}>Body</div>
                 <div style={{ color: 'var(--text-muted)', cursor: 'pointer' }}>Cookies</div>
@@ -439,10 +438,10 @@ export default function ClientView({ profile, skills, experience, projects }: Cl
           )}
           
           {/* Main Display Area (Diagram OR JSON Output) */}
-          <div style={{ flex: 1, padding: '1rem', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+          <div className="p-2 sm:p-4" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
             
             {showDiagram ? (
-              <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem', animation: 'fadeIn 0.3s ease' }}>
+              <div className="py-16 sm:p-8" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', animation: 'fadeIn 0.3s ease' }}>
                 <div style={{ display: 'flex', alignItems: 'center', width: '100%', maxWidth: '900px', margin: '0 auto' }}>
                   
                   {renderNode('Client', 1, 10, '#6b7280')}

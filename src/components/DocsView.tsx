@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { api } from '../api/client';
-import '../styles/docs.css';
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
@@ -161,7 +160,7 @@ export default function DocsView() {
   };
 
   return (
-    <div className="w-full min-h-screen p-6" style={{ backgroundColor: 'var(--bg-color)' }}>
+    <div className="w-full min-h-screen p-4 sm:p-6" style={{ backgroundColor: 'var(--bg-color)' }}>
       {/* 100% Main Workspace for Swagger UI */}
       <div className="max-w-5xl mx-auto w-full">
         <div className="swagger-ui w-full" style={{ marginTop: 0 }}>
@@ -233,7 +232,7 @@ export default function DocsView() {
                       <table className="swagger-params-table">
                         <thead>
                           <tr>
-                            <th width="20%">Name</th>
+                            <th style={{ width: '30%' }}>Name</th>
                             <th>Description</th>
                           </tr>
                         </thead>
@@ -294,7 +293,7 @@ export default function DocsView() {
                       <table className="swagger-params-table" style={{ marginTop: '1rem' }}>
                          <thead>
                            <tr>
-                              <th style={{ width: '15%' }}>Code</th>
+                              <th style={{ width: '4.5rem' }}>Code</th>
                               <th>Details</th>
                            </tr>
                          </thead>
@@ -319,7 +318,7 @@ export default function DocsView() {
                       <table className="swagger-params-table" style={{ marginTop: '1rem' }}>
                          <thead>
                            <tr>
-                              <th style={{ width: '15%' }}>Code</th>
+                              <th style={{ width: '4.5rem' }}>Code</th>
                               <th>Description</th>
                            </tr>
                          </thead>
