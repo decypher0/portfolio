@@ -1,3 +1,23 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* Imported here, not in DocsView, so the layer order above is always declared first. */
+@import "./styles/docs.css" layer(components);
+
+@theme inline {
+  --font-sans: var(--font-family);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Custom styles sit in the components layer so Tailwind utilities can override them. */
+@layer components {
 :root {
   /* Default Colors (Neutral Dark Mode) */
   --bg-color: #0a0a0a; /* neutral-950 */
@@ -139,11 +159,6 @@ html[data-theme='light'] .pipeline-node.active {
   background: var(--pulse-color);
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
 
 body {
   font-family: var(--font-family);
@@ -204,9 +219,9 @@ a:hover {
 /* Floating Profile Card */
 .floating-profile-card {
   position: fixed;
-  top: 50vh;
+  top: calc(50vh + 2.25rem); /* centred below the 4.5rem sticky header */
   left: 50vw;
-  width: 320px;
+  width: min(320px, 22vw);
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 16px;
@@ -314,43 +329,14 @@ a:hover {
   opacity: 0.8;
 }
 
-/* Strict Boundaries & Utility Classes */
-.w-full { width: 100%; }
-.min-h-screen { min-height: 100vh; }
-.ml-auto { margin-left: auto; }
-.mr-auto { margin-right: auto; }
-.mx-auto { margin-left: auto; margin-right: auto; }
-.flex { display: flex; }
-.flex-1 { flex: 1; }
-.flex-col { flex-direction: column; }
-.justify-center { justify-content: center; }
-.break-words { overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; }
-.whitespace-normal { white-space: normal; }
-.p-4 { padding: 1rem; }
-.gap-6 { gap: 1.5rem; }
-.gap-8 { gap: 2rem; }
-.max-w-7xl { max-width: 1280px; }
-
-@media (min-width: 768px) {
-  .md\:w-3\/4 { width: 75%; }
-  .md\:p-8 { padding: 2rem; }
-}
-
-@media (min-width: 1024px) {
-  .lg\:flex-row { flex-direction: row; }
-  .lg\:w-1\/5 { width: 20%; }
-  .lg\:w-4\/5 { width: 80%; }
-}
-
 .profile-card-static {
   width: 100%;
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 16px;
-  padding: 2.5rem 1.5rem;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: stretch;
+  overflow: hidden;
   box-shadow: var(--shadow-profile);
 }
 
@@ -361,7 +347,8 @@ a:hover {
   margin: 0 auto;
   position: relative;
   z-index: 10;
-  overflow-x: hidden;
+  min-width: 0;
+  overflow-x: clip; /* clip, not hidden: hidden would stop the header from sticking */
 }
 
 /* Unified Main Workspace Header (Still sticky overriding the layout) */
@@ -536,7 +523,7 @@ a:hover {
 /* Cards */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 1.5rem;
 }
 
@@ -919,8 +906,54 @@ pre.json-viewer {
   margin-bottom: 1rem;
 }
 
-/* Tailwind-style Utilities specifically requested by User for JSON blocks */
-.whitespace-pre-wrap { white-space: pre-wrap; }
-.break-words { overflow-wrap: break-word; word-wrap: break-word; word-break: break-all; }
-.overflow-x-auto { overflow-x: auto; }
-.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+/* The floating card needs a free 25% side track of at least 320px.
+   Below that, the in-flow card is shown instead. */
+@media (max-width: 1279px) {
+  .floating-profile-card { display: none; }
+}
+
+@media (min-width: 1280px) {
+  .profile-card-static { display: none; }
+}
+
+@media (max-width: 1023px) {
+  .pipeline-node {
+    padding: 0.75rem 0.6rem;
+    font-size: 0.75rem;
+  }
+}
+
+.plain-view-container > section {
+  scroll-margin-top: 4.5rem;
+}
+
+@media (max-width: 639px) {
+  .workspace-header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .mode-switcher {
+    order: 1;
+    width: 100%;
+  }
+
+  .mode-switcher button {
+    flex: 1;
+    padding: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .plain-view-container > section {
+    scroll-margin-top: 7rem;
+  }
+
+  .pipeline-node {
+    padding: 0.5rem 0.3rem;
+    font-size: 0.7rem;
+  }
+}
+}

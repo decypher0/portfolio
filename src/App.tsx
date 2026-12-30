@@ -6,7 +6,7 @@ import PlainView from './components/PlainView';
 import ClientView from './components/ClientView';
 import DocsView from './components/DocsView';
 import TerminalLanding from './components/TerminalLanding';
-import portfolioImg from './assets/portfolio1.png';
+import portfolioImg from './assets/portfolio1.webp';
 import './index.css';
 
 function App() {
@@ -118,18 +118,18 @@ function App() {
   }, [activeHash]);
 
   const renderProfileCard = (isStatic: boolean) => (
-    <aside className={isStatic ? "profile-card-static" : `floating-profile-card ${getCardPositionClass()}`} style={{ padding: 0, overflow: 'hidden', zIndex: 0 }}>
-      <img src={portfolioImg} alt="Gaurav Habad" className="w-full h-48 object-cover object-top rounded-t-2xl" />
+    <aside className={isStatic ? "profile-card-static" : `floating-profile-card ${getCardPositionClass()}`} style={isStatic ? undefined : { padding: 0, overflow: 'hidden', zIndex: 0 }}>
+      <img src={portfolioImg} alt="Gaurav Habad" className={isStatic ? "w-28 sm:w-40 flex-shrink-0 object-cover object-top" : "block w-full h-auto max-h-[calc(100vh-22rem)] object-cover object-top rounded-t-2xl"} />
       
-      <div className="p-6 w-full flex flex-col items-center">
+      <div className={isStatic ? "p-4 min-w-0 flex-1 flex flex-col justify-center items-center" : "p-6 w-full flex flex-col items-center"}>
         <h1 className="profile-name" style={isStatic ? { fontSize: '1.5rem', textAlign: 'center' } : {}}>Gaurav Habad</h1>
-        <p className="profile-summary" style={isStatic ? { fontSize: '0.9rem', textAlign: 'center', margin: '0.5rem 0 1rem', minHeight: '3rem' } : { minHeight: '4rem', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+        <p className="profile-summary" style={isStatic ? { fontSize: '0.9rem', textAlign: 'center', margin: '0.25rem 0 0.75rem' } : { minHeight: '4rem', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
           {isStatic ? 'A Senior Backend Developer engineering scalable distributed systems and high-performance APIs.' : (
-            <span className="border-r-2 border-orange-500 pr-1">{typedString}</span>
+            <span><span className="border-r-2 border-orange-500 pr-1">{typedString}</span></span>
           )}
         </p>
 
-        <div className="profile-socials mb-6" style={isStatic ? { display: 'flex', gap: '1rem', justifyContent: 'center' } : { display: 'flex', gap: '1.5rem', justifyContent: 'center', marginTop: 'auto' }}>
+        <div className={isStatic ? "profile-socials" : "profile-socials mb-6"} style={isStatic ? { display: 'flex', gap: '1rem', justifyContent: 'center' } : { display: 'flex', gap: '1.5rem', justifyContent: 'center', marginTop: 'auto' }}>
           <a href="https://linkedin.com/in/gauravhabad" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
@@ -154,11 +154,11 @@ function App() {
   );
 
   return (
-    <div className="app-container items-center gap-12 px-8">
+    <div className="app-container items-center">
       {!isApiMode && renderProfileCard(false)}
 
       {/* Center Unified Content Container */}
-      <main className={!isApiMode ? "main-scroll-content" : "w-full min-h-screen flex flex-col items-stretch max-w-[100vw] overflow-x-hidden"}>
+      <main className={!isApiMode ? "main-scroll-content" : "w-full min-h-screen flex flex-col items-stretch min-w-0 overflow-x-clip"}>
         <header className="workspace-header">
           <div className="logo-area">
             <span className="logo-prompt">❯</span>
@@ -204,8 +204,9 @@ function App() {
         <div className={!isApiMode ? "view-transition-wrapper" : ""} key={mode}>
           {(mode === 'terminal' || mode === 'plain') && (
             <div>
+              <div className="px-4 md:px-8 xl:hidden">{renderProfileCard(true)}</div>
               <div className="min-h-[85vh] flex items-center bg-transparent w-full">
-                <section id="terminal-view-section" className="w-full md:w-3/4 ml-auto flex flex-col justify-center p-8 box-border relative z-10 rounded-l-xl md:rounded-xl" style={{ backgroundColor: 'var(--bg-color)' }}>
+                <section id="terminal-view-section" className="w-full md:w-3/4 ml-auto flex flex-col justify-center p-0 md:p-8 box-border relative z-10 rounded-l-xl md:rounded-xl" style={{ backgroundColor: 'var(--bg-color)' }}>
                   <TerminalLanding />
                 </section>
               </div>

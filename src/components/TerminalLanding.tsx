@@ -115,7 +115,7 @@ export default function TerminalLanding() {
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: '2rem'
+        padding: 'clamp(1rem, 4vw, 2rem)'
       }}
     >
       <div 
