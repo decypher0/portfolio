@@ -66,34 +66,6 @@ export const experienceData: Experience[] = [
 
 export const projectsData: Project[] = [
   {
-    id: "proj-1",
-    title: "Student Management System",
-    date: "February 2022",
-    description: "Architected cloud-native solution on AWS EC2/Docker serving 5,000+ monthly users across 3 institutions.",
-    architectureDecisions: [
-      "Automated 7+ academic workflows (admissions, payments, attendance) reducing manual work by 60 hours/week.",
-      "Integrated Zoom APIs for automated meeting scheduling, recording management, attendance tracking, and session lifecycle management.",
-      "Implemented CI/CD pipeline using GitHub Actions enabling 50% faster deployment cycles."
-    ],
-    techStack: ["Java", "Spring Boot", "MySQL", "AWS", "Docker"],
-    githubLink: "#",
-    liveLink: "#"
-  },
-  {
-    id: "proj-2",
-    title: "Insurance Streamline Application",
-    date: "January 2024",
-    description: "Developed multi-tenant SaaS platform processing 10,000+ monthly claims with 99.95% uptime.",
-    architectureDecisions: [
-      "Implemented RBAC system onboarding 15+ external vendors and reducing setup time by 50%.",
-      "Automated claim lifecycle reducing processing time by 40% through Spring Batch scheduling.",
-      "Integrated 3+ third-party systems using REST APIs with 100% data consistency."
-    ],
-    techStack: ["Java", "Spring MVC", "MySQL", "Microservices"],
-    githubLink: "#",
-    liveLink: "#"
-  },
-  {
     id: "proj-3",
     title: "Car Resale Platform",
     description: "Architected a comprehensive automotive marketplace platform.",
@@ -108,6 +80,7 @@ export const projectsData: Project[] = [
   {
     id: "proj-4",
     title: "LocalSync",
+    date: "August 2026",
     description: "Desktop app that hands a teammate a running local project (code, containers and database) without deploying anything.",
     architectureDecisions: [
       "Sends a signed, point-in-time snapshot instead of opening a live tunnel, so later edits never affect what the receiver is running.",
@@ -122,6 +95,7 @@ export const projectsData: Project[] = [
   {
     id: "proj-5",
     title: "Colab Model Chat",
+    date: "December 2026",
     description: "Website that lists open AI models by purpose and opens each one as a chat in the visitor's own Google Colab, on the free GPU.",
     architectureDecisions: [
       "Generates one notebook per model from a single template, so the visitor only clicks Run all.",

@@ -3,16 +3,16 @@ import { Brand } from './brands';
 
 // One small app, built a layer at a time. Each language adds the part it is good at.
 const steps = [
-  { name: 'SQL', does: 'SQL stores the claims', code: 'create table claims (\n  id      serial primary key,\n  name    text,\n  status  text\n);' },
-  { name: 'Java', does: 'Java and Spring Boot serve them', code: '@GetMapping("/claims")\nList<Claim> open() {\n  return claims.findByStatus("open");\n}' },
-  { name: 'JavaScript', does: 'JavaScript puts them on screen', code: 'const claims = await load("/claims");\nclaims.forEach((claim) => {\n  list.append(row(claim));\n});' },
-  { name: 'Python', does: 'Python adds an AI summary', code: '@app.post("/summary")\ndef summary(claims: list[Claim]):\n    return llm.invoke(prompt(claims))' },
+  { name: 'SQL', does: 'SQL stores the to-do list', code: 'create table tasks (\n  id     serial primary key,\n  title  text,\n  done   boolean\n);' },
+  { name: 'Java', does: 'Java and Spring Boot serve it', code: '@GetMapping("/tasks")\nList<Task> all() {\n  return tasks.findAll();\n}' },
+  { name: 'JavaScript', does: 'JavaScript puts it on screen', code: 'const tasks = await load("/tasks");\ntasks.forEach((task) => {\n  list.append(row(task));\n});' },
+  { name: 'Python', does: 'Python adds an AI summary', code: '@app.post("/summary")\ndef summary(tasks: list[Task]):\n    return llm.invoke(prompt(tasks))' },
   { name: 'Docker', does: 'Docker ships it', code: 'FROM eclipse-temurin:17-jre\nCOPY app.jar .\nCMD ["java", "-jar", "app.jar"]' },
 ];
 const KEY_MS = 26, REST_MS = 1500, END_MS = 4200;
-const claims = [['Asha', 'Car', 'Approved'], ['Ravi', 'Home', 'In review'], ['Meera', 'Travel', 'Approved']];
+const tasks = [['Book the train', 'Done'], ['Find a place to stay', 'Done'], ['Pack the bags', 'To do']];
 
-const TOKENS = /("[^"]*"?)|(@[\w.]+)|\b(create|table|primary|key|serial|text|return|const|await|def|FROM|COPY|CMD|list|List)\b|(\b\d+\b)/g;
+const TOKENS = /("[^"]*"?)|(@[\w.]+)|\b(create|table|primary|key|serial|text|boolean|return|const|await|def|FROM|COPY|CMD|list|List)\b|(\b\d+\b)/g;
 function colored(code: string) {
   const out = []; let from = 0;
   for (const m of code.matchAll(TOKENS)) {
@@ -63,15 +63,15 @@ export default function Builder() {
         <pre aria-label={code}><code aria-hidden="true">{colored(still ? code : code.slice(0, typed))}{!still && <b />}</code></pre>
       </div>
       <div className={`jr-app${built >= 3 ? ' jr-app-styled' : ''}`} aria-hidden="true">
-        <div className="jr-app-bar"><strong className={part(3)}>Claims</strong><em className={part(5)}>Live</em></div>
+        <div className="jr-app-bar"><strong className={part(3)}>Weekend trip</strong><em className={part(5)}>Live</em></div>
         <ul>
-          {claims.map(([who, what, state], i) => (
-            <li key={who} className={part(1)} style={{ transitionDelay: `${i * 0.12}s` }}>
-              <span>{who}</span><span>{what}</span><mark className={part(2)} data-ok={state === 'Approved' || undefined} style={{ transitionDelay: `${i * 0.12}s` }}>{state}</mark>
+          {tasks.map(([title, state], i) => (
+            <li key={title} className={part(1)} style={{ transitionDelay: `${i * 0.12}s` }}>
+              <span>{title}</span><mark className={part(2)} data-ok={state === 'Done' || undefined} style={{ transitionDelay: `${i * 0.12}s` }}>{state}</mark>
             </li>
           ))}
         </ul>
-        <p className={part(4)}><Brand name="AI chatbots" />Two claims are approved. Ravi's still needs a person to look at it.</p>
+        <p className={part(4)}><Brand name="AI chatbots" />Two things are done. Pack the bags and you're ready to go.</p>
       </div>
       <figcaption>{does}</figcaption>
     </figure>

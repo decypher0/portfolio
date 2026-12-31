@@ -23,6 +23,7 @@ html[data-theme='dark'][data-view='landing'] body, html[data-theme='dark'][data-
   --line-work: #b8701f;
   --line-projects: #0b8576;
   --line-learning: #c2307f;
+  --line-papers: #1c78b5;
   --ahead: 0.16;
   --halo: var(--paper); /* edge around the character */
   --trousers: #2c2867;
@@ -48,6 +49,7 @@ html[data-theme='dark'] .jr {
   --line-work: #e39a4c;
   --line-projects: #35bba8;
   --line-learning: #f071ae;
+  --line-papers: #5cbcf0;
   --ahead: 0.22;
   --halo: #f1effc;
   --trousers: #433da0;
@@ -190,6 +192,11 @@ html[data-theme='dark'] .jr-is-learning { --line: var(--line-learning); }
 .jr-content [data-commit] > p { margin-top: 0.6rem; max-width: 30rem; }
 .jr-content .jr-when { color: var(--line); font-weight: 600; }
 
+/* A small branch off a branch */
+.jr-twig { --line: var(--line-papers); display: grid; gap: 3rem; padding: 2.5rem 0 4.5rem; }
+.jr-twig .jr-label { background: #1a6ea6; margin-bottom: calc(1rem - 3rem); }
+.jr .jr-twig h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
 .jr-race { margin-top: 1.25rem; max-width: 26rem; }
 .jr-race-bars { display: grid; grid-template-columns: auto 1fr auto; gap: 0.5rem 0.9rem; align-items: center; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
 .jr-race-bars i { height: 14px; border-radius: 7px; background: var(--track); overflow: hidden; }
@@ -240,7 +247,7 @@ html[data-theme='dark'] .jr-editor { background: #1f1b3d; }
 .jr-app-bar { display: flex; justify-content: space-between; align-items: center; min-height: 2rem; font-size: 1.25rem; }
 .jr-app-bar em { padding: 0.1rem 0.7rem; border-radius: 999px; background: #0b7568; color: #fff; font-size: 0.9375rem; font-style: normal; font-weight: 600; }
 .jr-app ul { list-style: none; margin: 0.4rem 0 0; padding: 0; }
-.jr-app li { display: grid; grid-template-columns: 1fr 1fr 6.5rem; align-items: center; padding: 0.4rem 0; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.jr-app li { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0.4rem 0; font-family: ui-monospace, Menlo, Consolas, monospace; }
 .jr-app-styled li { font-family: inherit; border-top: 1px solid var(--track); }
 .jr-app mark { justify-self: end; color: var(--ink); background: none; font-weight: 600; }
 .jr-app-styled mark { padding: 0.05rem 0.6rem; border-radius: 999px; background: var(--track); }
@@ -333,7 +340,6 @@ html[data-theme='dark'] .jr-editor { background: #1f1b3d; }
   .jr-tabs .jr-brand { width: 1.75rem; height: 1.75rem; font-size: 1rem; }
   .jr-tabs > span { font-size: 0.9375rem; }
   .jr-app { margin: -12px 0.5rem 0; padding: 0.8rem 0.85rem; font-size: 0.9375rem; }
-  .jr-app li { grid-template-columns: 1fr 1fr auto; }
   .jr-today { align-items: flex-start; text-align: left; padding: 120px 1.5rem 4rem 96px; }
   .jr-today-node { position: absolute; left: 10px; top: 124px; margin: 0; }
   .jr-actions { justify-content: flex-start; }

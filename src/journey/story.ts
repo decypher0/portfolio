@@ -23,35 +23,24 @@ export const work: { moments: { figure?: string; title: string; note?: string; p
   ],
 };
 
-// scene is what the character does beside it: see chapters in poses.ts.
-export const projects: Record<string, { headline: string; text: string; scene: string; pictures: [string, string] }> = {
-  'proj-2': {
-    headline: 'Moving insurance claims along',
-    scene: 'umbrella',
-    pictures: ['2024', 'umbrella'],
-    text: 'A platform that handles more than 10,000 claims a month. Each claim now takes 40% less time to process, and the service is up 99.95% of the time.',
-  },
-  'proj-1': {
-    headline: 'Giving schools their time back',
-    scene: 'teach',
-    pictures: ['2022', 'school'],
-    text: 'Admissions, payments and attendance in one place, for 3 institutions and more than 5,000 people a month. It saves 60 hours of manual work every week.',
-  },
-  'proj-3': {
-    headline: 'A marketplace for used cars',
-    scene: 'drive',
-    pictures: ['car', 'car'],
-    text: 'I built the engine behind the site and the admin area where the cars on sale are managed.',
-  },
+// Papers published at college, oldest first. Each becomes a commit on a branch off Education.
+// The branch only shows once there is at least one.
+export interface Paper { title: string; where: string; when: string; about?: string; link?: string }
+export const papers: Paper[] = [];
+
+export const carResale = {
+  id: 'proj-3',
+  headline: 'A marketplace for used cars',
+  text: 'I built the engine behind the site and the admin area where the cars on sale are managed.',
 };
 
-// Oldest first, because the page is read as a journey.
-export const projectOrder = ['proj-1', 'proj-2', 'proj-3'];
-
-// His own projects, shown in the learning chapter. Titles, links and tools come from data.ts.
+// His own projects. Each gets a chapter and a closer look. Titles, dates, links and tools come from data.ts.
+// scene is what the character does beside it: see chapters in poses.ts.
 export const builds = [
   {
     id: 'proj-4',
+    scene: 'share',
+    pictures: ['pack', 'send'],
     summary: 'Hands a teammate your running project, database included, without putting it online.',
     headline: 'Share a working project, not just its files',
     text: 'Showing a teammate something you are still building usually means putting it online first. LocalSync sends a complete, working copy straight to their computer instead.',
@@ -65,6 +54,8 @@ export const builds = [
   },
   {
     id: 'proj-5',
+    scene: 'robot',
+    pictures: ['pick', 'chat'],
     summary: 'Lets anyone chat with open AI models for free, in their own Google account.',
     headline: 'Try AI models without paying or installing',
     text: 'Colab Model Chat is a website that lists open AI models by what they are good at. Each one opens as a chat that runs on a free Google computer.',

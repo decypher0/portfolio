@@ -10,10 +10,10 @@ import Toolbox from './Toolbox';
 import ThemeButton from './ThemeButton';
 import { Graph, Lane, buildGraph, xAt } from './graph';
 import { useTheme } from './theme';
-import { builds, education, projectOrder, projects, resumes, work } from './story';
+import { builds, carResale, education, papers, resumes, work } from './story';
 
 const job = experienceData[0];
-const orderedProjects = projectOrder.flatMap((id) => projectsData.filter((p) => p.id === id));
+const project = (id: string) => projectsData.find((p) => p.id === id)!;
 
 function Branch({ name, label, lane, scene, pictures = [{ name: 'spark' }], arrived, aside, children }: {
   name: string; label: string; lane: Lane; scene: string; children: ReactNode;
@@ -149,11 +149,23 @@ export default function Journey() {
           </div>
         </section>
 
-        <Branch name="education" label="Education" lane="left" scene="read" pictures={[{ name: '2017' }, { name: 'cap' }]}>
+        <Branch name="education" label="Education" lane="left" scene="read" pictures={[{ name: '2017' }, ...papers.map(() => ({ name: 'file' })), { name: 'cap' }]}>
           <div data-commit>
             <h2>{education.start.title}</h2>
             <p className="jr-when">{education.start.when}</p>
           </div>
+          {papers.length > 0 && (
+            <div className="jr-twig" data-twig="papers">
+              <p className="jr-label">Published papers</p>
+              {papers.map((p) => (
+                <div data-commit key={p.title}>
+                  <h3>{p.link ? <a href={p.link} target="_blank" rel="noopener noreferrer">{p.title}</a> : p.title}</h3>
+                  <p className="jr-when">{p.where}, {p.when}</p>
+                  {p.about && <p>{p.about}</p>}
+                </div>
+              ))}
+            </div>
+          )}
           <div data-commit data-scene="graduate">
             <h3>{education.end.title}</h3>
             <p className="jr-when">{education.end.when}</p>
@@ -176,12 +188,20 @@ export default function Journey() {
           ))}
         </Branch>
 
-        {orderedProjects.map((p) => (
-          <Branch key={p.id} name="projects" label="Project" lane="left" scene={projects[p.id].scene} pictures={[{ name: projects[p.id].pictures[0] }]} arrived={{ name: projects[p.id].pictures[1] }}>
+        <Branch name="projects" label="Project" lane="left" scene="drive" pictures={[{ name: 'car' }]}>
+          <div data-commit>
+            <h2>{carResale.headline}</h2>
+            <p className="jr-when">{project(carResale.id).title}</p>
+            <p>{carResale.text}</p>
+          </div>
+        </Branch>
+        {builds.map((b, i) => (
+          <Branch key={b.id} name="projects" label="Project" lane="left" scene={b.scene} pictures={[{ name: b.pictures[0] }]} arrived={{ name: b.pictures[1] }}>
             <div data-commit>
-              <h2>{projects[p.id].headline}</h2>
-              <p className="jr-when">{p.title}{p.date && `, ${p.date}`}</p>
-              <p>{projects[p.id].text}</p>
+              <h2>{b.headline}</h2>
+              <p className="jr-when">{project(b.id).title}, {project(b.id).date}</p>
+              <p>{b.summary}</p>
+              <button type="button" className="jr-btn jr-explore" onClick={() => explore(i)}>Explore {project(b.id).title}</button>
             </div>
           </Branch>
         ))}
@@ -194,20 +214,12 @@ export default function Journey() {
           </div>
         </Branch>
 
-        <Branch name="learning" label="AI" lane="left" scene="robot" pictures={[{ name: 'spark' }, ...builds.map((b) => ({ name: b.steps[b.id === 'proj-4' ? 1 : 2].picture }))]}>
+        <Branch name="learning" label="AI" lane="left" scene="type" pictures={[{ name: 'spark' }]}>
           <div data-commit>
             <h2>Building with AI</h2>
-            <p>Alongside backend work, I build with machine learning and language models. These are two things I've made.</p>
+            <p>Alongside backend work, I build with machine learning and language models, from spotting patterns in data to chatbots that answer from your own documents.</p>
+            <a className="jr-btn jr-explore" href={import.meta.env.BASE_URL + resumes[1].file} download>Get my AI engineer resume</a>
           </div>
-          {builds.map((b, i) => (
-            <div data-commit key={b.id}>
-              <h3>{projectsData.find((p) => p.id === b.id)!.title}</h3>
-              <p>{b.summary}</p>
-              <button type="button" className="jr-btn jr-explore" onClick={() => explore(i)}>
-                Explore {projectsData.find((p) => p.id === b.id)!.title}
-              </button>
-            </div>
-          ))}
         </Branch>
 
         <section className="jr-today" ref={contact} data-scene="hello">

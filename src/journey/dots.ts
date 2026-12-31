@@ -83,16 +83,13 @@ function connected(w: number, h: number): Picture {
 }
 
 export const pictures: Record<string, (w: number, h: number) => Picture> = {
-  2017: text('2017'), 2022: text('2022'), 2024: text('2024'),
+  2017: text('2017'), 2022: text('2022'),
   cap: shape('M50 22L98 43 50 64 2 43zM22 56l28 13 28-13v17q-28 16-56 0z', 'M88 47h4v22h-4zM85 69h10v10h-10z'),
   crowd: (w, h) => ({ dots: grid(5000, w, h) }),
   signins: (w, h) => ({ dots: grid(500, w, h).map((d, i) => ({ ...d, accent: i === 312 })) }),
   waiting: (w, h) => ({ dots: grid(1200, w, h).map((d, i) => ({ ...d, pale: i >= 720 })) }),
   connected,
-  umbrella: shape('M4 50a46 40 0 0 1 92 0q-8-8-15 0-8-8-16 0-7-8-15 0-7-8-15 0-8-8-16 0-7-8-15 0z', 'M48 46h4v36q0 10-10 10t-10-10h4q0 6 6 6t6-6z'),
-  school: shape('M50 12L92 34v5H8v-5zM16 45h9v32h-9zM36 45h9v32h-9zM55 45h9v32h-9zM75 45h9v32h-9zM8 82h84v7H8z', 'M50 20a6 6 0 1 0 .1 0z'),
   car: shape('M4 62q0-13 14-15l12-2 14-15q3-3 8-3h18q5 0 8 4l10 14q8 2 8 11v8q0 4-4 4h-5a11 11 0 0 0-22 0H37a11 11 0 0 0-22 0H8q-4 0-4-4zM42 45h15V34h-5q-3 0-5 3zM62 45h18l-7-9q-1-2-4-2h-7z', 'M26 60a8 8 0 1 0 .1 0zM76 60a8 8 0 1 0 .1 0z'),
-  code: shape('M30 28L10 50l20 22M70 28l20 22-20 22', 'M57 20L43 80', 8),
   spark: shape('M42 14q5 31 34 36-29 5-34 36-5-31-34-36 29-5 34-36z', 'M80 12q2 13 14 15-12 2-14 15-2-13-14-15 12-2 14-15zM80 62q2 10 11 12-9 2-11 12-2-10-11-12 9-2 11-12z'),
   // The steps inside each project
   pack: shape('M8 34h84v52H8zM42 34v20h16V34zM16 14h68l8 14H8z', 'M46 34h8v14h-8z'),

@@ -63,30 +63,6 @@ const type: Action = (t) => seated(t, {
   props: { laptop: { x: 0, y: -8 } },
 });
 
-// Insurance: staying dry.
-const umbrella: Action = (t, { side }) => {
-  const hand: Point = [side * 31, -70 + sin(t * 2.4) * 2];
-  return stand({
-    hipX: sin(t * 1.2) * 2, look: [0, -0.7],
-    [side > 0 ? 'handR' : 'handL']: hand,
-    [side > 0 ? 'handL' : 'handR']: [-side * 27, -62],
-    props: {
-      umbrella: { x: hand[0], y: hand[1], r: sin(t * 1.2) * 2 - side * 7 },
-      ...Object.fromEntries([-44, -26, 30, 50].map((x, i) => {
-        const fall = (t * 1.1 + i * 0.29) % 1;
-        return [`drop${i}`, { x: x * 1.15, y: -150 + fall * 145, o: abs(x) > 40 || fall < 0.05 ? 1 : 0 }];
-      })),
-    },
-  });
-};
-
-const teach: Action = (t, { side, wide }) => stand({
-  look: [side, -0.2], head: side * 4,
-  [side > 0 ? 'handR' : 'handL']: [side * 32, -76 + sin(t * 3) * 9],
-  [side > 0 ? 'handL' : 'handR']: [-side * 20, -47],
-  props: { board: { x: side * (wide ? 62 : 50), y: -84 } },
-});
-
 const drive: Action = (t) => {
   const bump = abs(sin(t * 9)) * 1.6;
   return stand({
@@ -117,7 +93,8 @@ const robot: Action = (t, { side, wide }) => stand({
 });
 
 export const chapters: Record<string, Action> = {
-  hello, read, graduate, type, umbrella, teach, drive, juggle, robot,
+  hello, read, graduate, type, drive, juggle, robot,
+  share: (t, view) => throwLaptop(t % 3.6, view), // out to a teammate and back
 };
 
 /** Fast scrolling: he surfs the line. */
