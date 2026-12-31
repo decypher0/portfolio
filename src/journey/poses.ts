@@ -26,7 +26,7 @@ const stand = (over: Partial<Pose> = {}): Pose => ({
   sit: 0, look: null, props: {}, ...over,
 });
 const seated = (t: number, over: Partial<Pose> = {}): Pose => stand({
-  hipY: -9, sit: 1,
+  hipY: -13, sit: 1,
   footL: [-10 + sin(t * 2.2) * 3, 20], footR: [10 + sin(t * 2.2 + 1.6) * 3, 20],
   ...over,
 });
@@ -42,8 +42,8 @@ const read: Action = (t) => {
   const turning = (t % 3) / 0.6;
   return seated(t, {
     head: sin(t * 0.8) * 3, look: [sin(t * 2.4) * 0.7, 0.9],
-    handL: [-21, -24], handR: turning < 1 ? [21 - turning * 30, -30 - sin(turning * PI) * 8] : [21, -24],
-    props: { book: { x: 0, y: -27, r: sin(t) * 1.5 } },
+    handL: [-22, -12], handR: turning < 1 ? [22 - turning * 30, -19 - sin(turning * PI) * 7] : [22, -12],
+    props: { book: { x: 0, y: -11, r: sin(t) * 1.5 } },
   });
 };
 
@@ -59,8 +59,8 @@ const graduate: Action = (t) => {
 
 const type: Action = (t) => seated(t, {
   look: [sin(t * 1.7) * 0.6, 0.9], head: sin(t * 1.3) * 2,
-  handL: [-19, -15 + sin(t * 19) * 2.5], handR: [19, -15 + sin(t * 23 + 1) * 2.5],
-  props: { laptop: { x: 0, y: -23 } },
+  handL: [-20, -9 + sin(t * 19) * 2.5], handR: [20, -9 + sin(t * 23 + 1) * 2.5],
+  props: { laptop: { x: 0, y: -8 } },
 });
 
 // Insurance: staying dry.
@@ -131,8 +131,8 @@ export const ride: Action = (t, { speed }) => stand({
 const codeFast: Action = (t) => {
   const pose = seated(t * 3, {
     look: [sin(t * 9), 0.8], head: sin(t * 13) * 3,
-    handL: [-19, -17 + sin(t * 46) * 5], handR: [19, -17 + sin(t * 41 + 1) * 5],
-    props: { laptop: { x: sin(t * 40) * 0.8, y: -23 } },
+    handL: [-20, -10 + sin(t * 46) * 4], handR: [20, -10 + sin(t * 41 + 1) * 5],
+    props: { laptop: { x: sin(t * 40) * 0.8, y: -8 } },
   });
   for (let i = 0; i < 4; i++) {
     const k = (t * 0.8 + i / 4) % 1;
@@ -144,7 +144,7 @@ const codeFast: Action = (t) => {
 const throwLaptop: Action = (t, { side, wide }) => {
   const far = wide ? 150 : 40;
   if (t < 0.7) {
-    return stand({ hipY: -36, look: [0, -0.8], handL: [-25, -114], handR: [25, -114], props: { laptop: { x: 0, y: -134 } } });
+    return stand({ hipY: -36, look: [0, -0.8], handL: [-25, -114], handR: [25, -114], props: { laptop: { x: 0, y: -132 } } });
   }
   if (t < 2.7) { // out like a boomerang and back again
     const k = (t - 0.7) / 2;
@@ -157,8 +157,8 @@ const throwLaptop: Action = (t, { side, wide }) => {
   }
   const dip = max(0, 1 - (t - 2.7) * 3);
   return stand({
-    hipY: -44 + dip * 14, handL: [-20, -60], handR: [20, -60], mouth: 1.25,
-    props: { laptop: { x: 0, y: -64 + dip * 10 } },
+    hipY: -44 + dip * 14, handL: [-22, -47 + dip * 8], handR: [22, -47 + dip * 8], mouth: 1.25,
+    props: { laptop: { x: 0, y: -46 + dip * 8 } },
   });
 };
 
@@ -204,7 +204,7 @@ const coffee: Action = (t, { side }) => {
   const sip = ease(sin(t * 1.9) * 2);
   const cup: Point = [side * (27 - sip * 14), -26 - sip * 28];
   return seated(t, {
-    hipY: -9, head: -side * sip * 5, look: sip > 0.5 ? [0, 0.6] : null,
+    head: -side * sip * 5, look: sip > 0.5 ? [0, 0.6] : null,
     [side > 0 ? 'handR' : 'handL']: [cup[0] + side * 7, cup[1]],
     [side > 0 ? 'handL' : 'handR']: [-side * 20, -14],
     props: { cup: { x: cup[0], y: cup[1], r: -side * sip * 25 } },

@@ -67,7 +67,7 @@ const Arms = ({ halo }: { halo?: boolean }) => (
 const Things = () => (
   <>
     <g data-prop="umbrella">
-      <path d="M0 6V-76" stroke="#17153a" strokeWidth="3" strokeLinecap="round" />
+      <path d="M0 6V-76" className="jr-dark-part" strokeWidth="3" strokeLinecap="round" />
       <path d="M-52 -58a52 40 0 0 1 104 0q-9-8-17 0-9-8-18 0-8-7-17 0-9-7-17 0-9-8-18 0-8-8-17 0z" fill="#5b34e6" />
       <path d="M-17 -58q0-28 17-40 17 12 17 40-8-7-17 0-9-7-17 0z" fill="#7a59f0" />
     </g>
@@ -78,7 +78,7 @@ const Things = () => (
       <path d="M-20 -10l4 4 7-8M-20 7l4 4 7-8M-2 -8h20M-2 9h14" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </g>
     <g data-prop="robot">
-      <path d="M0 -20v-9" stroke="#17153a" strokeWidth="3" /><circle cy="-31" r="4" fill="#f0a43a" />
+      <path d="M0 -20v-9" className="jr-dark-part" strokeWidth="3" /><circle cy="-31" r="4" fill="#f0a43a" />
       <rect x="-20" y="-20" width="40" height="31" rx="10" fill="#c2307f" /><rect x="-14" y="-13" width="28" height="16" rx="7" fill="#17153a" />
       <circle cx="-6" cy="-5" r="3" fill="#8df0e0" /><circle cx="6" cy="-5" r="3" fill="#8df0e0" />
       <path d="M-9 14h18l-4 9h-10z" fill="#8f1f5b" /><path d="M-5 27h10M-3 32h6" stroke="#f0a43a" strokeWidth="3" strokeLinecap="round" />
@@ -90,19 +90,20 @@ const Things = () => (
       <circle cx="-31" cy="-4" r="4.500" fill="#d9d5ee" /><circle cx="32" cy="-4" r="4.500" fill="#d9d5ee" />
     </g>
     <g data-prop="book">
-      <path d="M0 -13q-12-7-25-3v28q13-4 25 3 12-7 25-3v-28q-13-4-25 3z" fill="#5b34e6" stroke="#fff" strokeWidth="2.500" strokeLinejoin="round" />
-      <path d="M0 -13v28" stroke="#fff" strokeWidth="2" /><path d="M7 -9q6-3 12-2M7 -3q6-3 12-2" stroke="#d9d0fb" strokeWidth="2" strokeLinecap="round" fill="none" />
+      <path d="M0 -6q-10-5-24-3l-2 16q14-2 26 4 12-6 26-4l-2-16q-14-2-24 3z" fill="#5b34e6" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M0 -9q-9-4-20-3l-2 15q12-1 22 4 10-5 22-4l-2-15q-11-1-20 3z" fill="#fff" stroke="#d9d0fb" strokeWidth="1" />
+      <path d="M0 -8v14M-16 -7q6-1 11 1M-17 -2q6-1 12 2M5 -6q5-2 11-1M5 0q6-3 12-2" stroke="#a99af0" strokeWidth="1.600" strokeLinecap="round" fill="none" />
     </g>
     <g data-prop="laptop">
-      <rect x="-23" y="-17" width="46" height="31" rx="4" fill="#dfe1ec" stroke="#8d90a8" strokeWidth="2" /><rect x="-27" y="13" width="54" height="5" rx="2.500" fill="#8d90a8" />
-      <path d="M-6 -7l-6 6 6 6M6 -7l6 6-6 6M2 -9l-4 16" fill="none" stroke="#5b34e6" strokeWidth="2.500" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="-19" y="-13" width="38" height="23" rx="3.500" fill="#dfe1ec" stroke="#8d90a8" strokeWidth="1.800" /><rect x="-23" y="9" width="46" height="4.500" rx="2.200" fill="#8d90a8" />
+      <path d="M-5 -6l-5 5 5 5M5 -6l5 5-5 5M1.500 -7l-3 12" fill="none" stroke="#5b34e6" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" />
     </g>
     <g data-prop="cup">
       <path d="M-8 -11h15v11q0 6-6 6h-3q-6 0-6-6z" fill="#fff" stroke="#17153a" strokeWidth="2" /><path d="M7 -8q7 0 6 5t-7 4" fill="none" stroke="#17153a" strokeWidth="2" />
       <path d="M-4 -16q-3-4 0-8t0-8M3 -16q-3-4 0-8t0-8" fill="none" stroke="#a7a3c4" strokeWidth="2" strokeLinecap="round" />
     </g>
     <g data-prop="cap">
-      <path d="M-13 -1v8q13 7 26 0v-8z" fill="#2c2867" /><path d="M0 -13l30 10L0 7l-30-10z" fill="#17153a" />
+      <path d="M-13 -1v8q13 7 26 0v-8z" className="jr-cap-under" /><path d="M0 -13l30 10L0 7l-30-10z" className="jr-cap-top" />
       <path d="M0 -3l22 4v11" fill="none" stroke="#f0a43a" strokeWidth="2.500" /><circle cx="22" cy="14" r="3" fill="#f0a43a" />
     </g>
     <rect data-prop="ball0" x="-7" y="-7" width="14" height="14" rx="3" fill="#5b34e6" />
