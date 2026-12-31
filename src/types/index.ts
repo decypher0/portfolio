@@ -2,7 +2,6 @@ export interface Profile {
   name: string;
   title: string;
   email: string;
-  phone: string;
   summary: string;
   education: string;
   github: string;

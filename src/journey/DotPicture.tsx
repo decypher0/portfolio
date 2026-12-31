@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Brand } from './brands';
 import { Label, pictures } from './dots';
 
 const MOST = 5000;
@@ -104,7 +105,7 @@ export default function DotPicture({ name, caption }: { name: string; caption?: 
     <figure className="jr-dots">
       <div className="jr-dots-box" ref={box}>
         <canvas ref={canvas} aria-hidden="true" />
-        {labels.map((l) => <span key={l.text} style={{ left: l.x, top: l.y }}>{l.text}</span>)}
+        {labels.map((l, i) => <span key={l.text} className={l.brand ? 'jr-service' : undefined} style={{ left: l.x, top: l.y, animationDelay: `${0.25 + i * 0.07}s` }}>{l.brand && <Brand name={l.text} />}{l.text}</span>)}
       </div>
       {caption && <figcaption key={caption}>{caption}</figcaption>}
     </figure>

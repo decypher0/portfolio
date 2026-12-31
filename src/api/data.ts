@@ -4,11 +4,10 @@ export const profileData: Profile = {
   name: "Gaurav Habad",
   title: "Senior Backend Developer",
   email: "gauravhabad113@gmail.com",
-  phone: "+91-8999949130",
   summary: "Senior Backend Developer with 4+ years of experience designing scalable distributed systems using Java 17, Spring Boot 3, and microservices architecture. Experienced in building high-performance REST APIs, integrating third-party platforms (Zoom, DocuSign, Vertex Tax), and developing event-driven backend systems using Kafka and webhook processing. Proven track record of achieving 40% latency reduction and 99.8% login success at Sakha Global while supporting applications serving 5K+ concurrent users. Currently upskilling in AI/ML to build intelligent backend solutions.",
   education: "Bachelor of Technology in Computer Science and Engineering from Dr. Babasaheb Ambedkar Technological University (July 2017 - September 2021), Nagpur, Maharashtra.",
-  github: "https://github.com/gauravhabad",
-  linkedin: "https://linkedin.com/in/gauravhabad"
+  github: "https://github.com/decypher0",
+  linkedin: "https://www.linkedin.com/in/gaurav-habad-2aa064131/"
 };
 
 export const skillsData: SkillCategory[] = [
@@ -56,7 +55,7 @@ export const experienceData: Experience[] = [
       "Engineered scalable microservices handling 5K+ concurrent users using Spring Boot 3, reducing server costs by 25% through optimized resource allocation.",
       "Designed OAuth 2.0/SAML authentication for 3+ Identity Providers (Okta, Azure AD), achieving 99.8% login success rate and zero security breaches in 2 years.",
       "Optimized MySQL performance by 40% via query tuning and indexing, reducing API latency from 1200ms to 720ms for core endpoints.",
-      "Integrated third-party platforms including Zoom, DocuSign, Vertex Tax, Survey Sparrow, and Verisk using REST APIs and webhook-based event processing.",
+      "Integrated third-party platforms including Zoom, DocuSign, Vertex Tax, SurveySparrow, PayPal, Stripe, and LLM chatbots using REST APIs and webhook-based event processing.",
       "Automated regional tax calculation workflows by integrating Vertex Tax APIs, dynamically computing tax based on customer location.",
       "Developed webhook event handlers for external systems to process real-time updates such as document signing status, survey responses, and claim lifecycle events.",
       "Implemented asynchronous processing pipelines using Kafka and background schedulers to support high-volume insurance processing workflows across 8 microservices.",
@@ -66,34 +65,6 @@ export const experienceData: Experience[] = [
 ];
 
 export const projectsData: Project[] = [
-  {
-    id: "proj-1",
-    title: "Student Management System",
-    date: "January 2023",
-    description: "Architected cloud-native solution on AWS EC2/Docker serving 5,000+ monthly users across 3 institutions.",
-    architectureDecisions: [
-      "Automated 7+ academic workflows (admissions, payments, attendance) reducing manual work by 60 hours/week.",
-      "Integrated Zoom APIs for automated meeting scheduling, recording management, attendance tracking, and session lifecycle management.",
-      "Implemented CI/CD pipeline using GitHub Actions enabling 50% faster deployment cycles."
-    ],
-    techStack: ["Java", "Spring Boot", "MySQL", "AWS", "Docker"],
-    githubLink: "#",
-    liveLink: "#"
-  },
-  {
-    id: "proj-2",
-    title: "Insurance Streamline Application",
-    date: "February 2022",
-    description: "Developed multi-tenant SaaS platform processing 10,000+ monthly claims with 99.95% uptime.",
-    architectureDecisions: [
-      "Implemented RBAC system onboarding 15+ external vendors and reducing setup time by 50%.",
-      "Automated claim lifecycle reducing processing time by 40% through Spring Batch scheduling.",
-      "Integrated 3+ third-party systems using REST APIs with 100% data consistency."
-    ],
-    techStack: ["Java", "Spring MVC", "MySQL", "Microservices"],
-    githubLink: "#",
-    liveLink: "#"
-  },
   {
     id: "proj-3",
     title: "Car Resale Platform",
@@ -109,6 +80,7 @@ export const projectsData: Project[] = [
   {
     id: "proj-4",
     title: "LocalSync",
+    date: "August 2026",
     description: "Desktop app that hands a teammate a running local project (code, containers and database) without deploying anything.",
     architectureDecisions: [
       "Sends a signed, point-in-time snapshot instead of opening a live tunnel, so later edits never affect what the receiver is running.",
@@ -123,6 +95,7 @@ export const projectsData: Project[] = [
   {
     id: "proj-5",
     title: "Colab Model Chat",
+    date: "December 2026",
     description: "Website that lists open AI models by purpose and opens each one as a chat in the visitor's own Google Colab, on the free GPU.",
     architectureDecisions: [
       "Generates one notebook per model from a single template, so the visitor only clicks Run all.",
