@@ -19,13 +19,10 @@ export interface Graph {
 /** Must match the .jr-buddy sizes in journey.css, which are 150 units tall. */
 const BUDDY_SCALE = { wide: 165 / 150, narrow: 86 / 150 };
 
-export const COLORS: Record<string, string> = {
-  main: '#17153a',
-  education: '#5b34e6',
-  work: '#b8701f',
-  projects: '#0b8576',
-  learning: '#c2307f',
-};
+/** Defined for light and dark in journey.css. */
+const COLORS: Record<string, string> = Object.fromEntries(
+  ['main', 'education', 'work', 'projects', 'learning'].map((name) => [name, `var(--line-${name})`]),
+);
 
 const curve = (s: Segment) => {
   const mid = (s.y0 + s.y1) / 2;

@@ -105,5 +105,33 @@ export const projectsData: Project[] = [
     techStack: ["Java", "REST APIs", "SQL"],
     githubLink: "#",
     liveLink: "#"
+  },
+  {
+    id: "proj-4",
+    title: "LocalSync",
+    description: "Desktop app that hands a teammate a running local project (code, containers and database) without deploying anything.",
+    architectureDecisions: [
+      "Sends a signed, point-in-time snapshot instead of opening a live tunnel, so later edits never affect what the receiver is running.",
+      "Runs everything on the receiver's side in sandboxed Podman containers with a memory limit, and only after they review it and click Run.",
+      "Detects the project's database and includes a MySQL, PostgreSQL or MongoDB dump, and generates the container setup when there is none.",
+      "Sends only the files that changed when an update is pushed, with a rollback to the previous version."
+    ],
+    techStack: ["Rust", "Tauri", "Podman"],
+    githubLink: "https://github.com/decypher0/LocalSync",
+    liveLink: "https://github.com/decypher0/LocalSync/releases"
+  },
+  {
+    id: "proj-5",
+    title: "Colab Model Chat",
+    description: "Website that lists open AI models by purpose and opens each one as a chat in the visitor's own Google Colab, on the free GPU.",
+    architectureDecisions: [
+      "Generates one notebook per model from a single template, so the visitor only clicks Run all.",
+      "Refreshes the model list from Hugging Face every day with GitHub Actions, and keeps the last good list if that fails.",
+      "Reads long documents in parts and answers from notes on each part, then shows what was and wasn't read.",
+      "Treats attached projects as text only: their code is never run, and secret files are left out."
+    ],
+    techStack: ["Python", "llama.cpp", "JavaScript", "GitHub Actions"],
+    githubLink: "https://github.com/decypher0/colab-model-chat",
+    liveLink: "https://decypher0.github.io/colab-model-chat/"
   }
 ];
