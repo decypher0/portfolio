@@ -52,7 +52,7 @@ export const endpoints: Endpoint[] = [
     title: 'Projects',
     description: 'What I have built and the design decisions behind it.',
     params: [
-      { name: 'tech', type: 'string', description: 'Only projects that use this technology.', example: 'AWS' },
+      { name: 'tech', type: 'string', description: 'Only projects that use this technology.', example: 'Rust' },
       { name: 'limit', type: 'integer', description: 'Maximum number of projects to return.', example: '2' },
     ],
     returns: 'array',
@@ -62,8 +62,6 @@ export const endpoints: Endpoint[] = [
     ],
   },
 ];
-
-export const getEndpoint = (id: EndpointId) => endpoints.find((e) => e.id === id)!;
 
 /** Splits a URL or bare path into its path and query, ignoring the host. */
 export function parseUrl(url: string) {
