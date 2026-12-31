@@ -20,7 +20,7 @@ export default function Landing() {
         <span className="jr-half-text">My work as an API you can send requests to.</span>
         <span className="jr-btn">Open the API</span>
       </a>
-      <Cutout />
+      <Cutout still />
     </main>
   );
 }
