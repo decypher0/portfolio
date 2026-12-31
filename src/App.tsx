@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { FiBookOpen, FiMoon, FiSend, FiSun, FiTerminal } from 'react-icons/fi';
+import { FaApple } from 'react-icons/fa';
+import { FiMoon, FiSun, FiTerminal } from 'react-icons/fi';
+import { SiPostman, SiSwagger } from 'react-icons/si';
 import { useViewMode } from './context/ViewModeContext';
 import { profileData } from './api/data';
 import { formatDate, OpenTarget, Theme } from './components/commands';
@@ -13,9 +15,9 @@ import './styles/tech.css';
 type AppId = 'terminal' | 'client' | 'docs';
 
 const apps = [
-  { id: 'terminal', label: 'Terminal', title: 'gaurav@portfolio', icon: FiTerminal },
-  { id: 'client', label: 'API client', title: 'API client', icon: FiSend },
-  { id: 'docs', label: 'API docs', title: 'API docs', icon: FiBookOpen },
+  { id: 'terminal', name: 'Terminal', title: 'gaurav@portfolio', icon: FiTerminal, look: 'terminal' },
+  { id: 'client', name: 'Postman', title: 'Postman', icon: SiPostman, look: 'postman' },
+  { id: 'docs', name: 'Swagger', title: 'Swagger', icon: SiSwagger, look: 'swagger' },
 ] as const;
 
 function savedTheme(): Theme {
@@ -35,15 +37,16 @@ function Clock() {
   return <time>{formatDate(now, false)}</time>;
 }
 
-/** The tech view: a small desktop where each way of looking at the portfolio is an app. */
+/** The tech view: a MacBook with Terminal, Postman and Swagger installed. */
 function App() {
   const { mode, setMode } = useViewMode();
-  const front: AppId = mode === 'plain' ? 'terminal' : mode;
-  const [opened, setOpened] = useState<AppId[]>([front]);
-  const [showing, setShowing] = useState(true); // false when the front window is closed or minimised
-  const [maximised, setMaximised] = useState(false);
-  const [target, setTarget] = useState({ url: '/v1/profile' });
+  const [stack, setStack] = useState<AppId[]>([mode === 'plain' ? 'terminal' : mode]); // open apps, front one last
+  const [minimised, setMinimised] = useState<AppId[]>([]);
+  const [target, setTarget] = useState<{ url: string } | null>(null);
   const [theme, setThemeState] = useState<Theme>(savedTheme);
+
+  const visible = stack.filter((id) => !minimised.includes(id));
+  const front = visible[visible.length - 1];
 
   const setTheme = (next: Theme) => {
     setThemeState(next);
@@ -53,9 +56,9 @@ function App() {
   };
 
   const show = (id: AppId) => {
-    setOpened((all) => (all.includes(id) ? all : [...all, id]));
-    setMode(id);
-    setShowing(true);
+    setStack((all) => [...all.filter((a) => a !== id), id]);
+    setMinimised((all) => all.filter((a) => a !== id));
+    setMode(id); // reopened when the visitor comes back from the plain view
   };
 
   const open = (where: OpenTarget, url?: string) => {
@@ -64,50 +67,55 @@ function App() {
       return;
     }
     if (url) setTarget({ url });
-    show(where);
+    show(where === 'postman' ? 'client' : 'docs');
   };
 
   const close = (id: AppId) => {
-    setOpened((all) => all.filter((a) => a !== id));
-    setShowing(false);
-    setMaximised(false);
+    setStack((all) => all.filter((a) => a !== id));
+    if (id === 'client') setTarget(null);
   };
 
   return (
     <div className="tv" data-theme={theme}>
-      <header className="tv-menubar">
-        <strong>{profileData.name}</strong>
-        <a href="#plain">Plain view</a>
-        <Clock />
-        <button className="tv-theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
-          {theme === 'dark' ? <FiSun /> : <FiMoon />}
-        </button>
-      </header>
-      <main className="tv-stage">
-        {!showing && <p className="tv-wall"><strong>{profileData.name}</strong>{profileData.title}</p>}
-        {apps.filter((a) => opened.includes(a.id)).map((a) => (
-          <Window
-            key={a.id}
-            title={a.title}
-            hidden={!showing || front !== a.id}
-            maximised={maximised}
-            onClose={() => close(a.id)}
-            onMinimise={() => setShowing(false)}
-            onMaximise={() => setMaximised(!maximised)}
-          >
-            {a.id === 'terminal' ? <Terminal visible={showing && front === 'terminal'} theme={theme} setTheme={setTheme} open={open} />
-              : a.id === 'client' ? <ClientView target={target} />
-              : <DocsView />}
-          </Window>
-        ))}
-      </main>
-      <nav className="tv-dock" aria-label="Apps">
-        {apps.map(({ id, label, icon: Icon }) => (
-          <button key={id} aria-current={showing && front === id ? 'page' : undefined} data-open={opened.includes(id) || undefined} onClick={() => show(id)}>
-            <Icon aria-hidden="true" />{label}
+      <div className="tv-screen">
+        <header className="tv-menubar">
+          <FaApple aria-hidden="true" />
+          <strong>{apps.find((a) => a.id === front)?.name ?? 'Finder'}</strong>
+          <a href="#plain">Plain view</a>
+          <button className="tv-theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+            {theme === 'dark' ? <FiSun /> : <FiMoon />}
           </button>
-        ))}
-      </nav>
+          <Clock />
+        </header>
+        <main className="tv-stage">
+          <p className="tv-wall"><strong>{profileData.name}</strong>{profileData.title}</p>
+          {apps.map((a, i) => stack.includes(a.id) && (
+            <Window
+              key={a.id}
+              title={a.title}
+              look={a.look}
+              depth={stack.indexOf(a.id)}
+              front={front === a.id}
+              hidden={minimised.includes(a.id)}
+              shift={i}
+              onFocus={() => show(a.id)}
+              onClose={() => close(a.id)}
+              onMinimise={() => setMinimised((all) => [...all, a.id])}
+            >
+              {a.id === 'terminal' ? <Terminal visible={front === 'terminal'} theme={theme} setTheme={setTheme} open={open} />
+                : a.id === 'client' ? <ClientView target={target} />
+                : <DocsView />}
+            </Window>
+          ))}
+        </main>
+        <nav className="tv-dock" aria-label="Apps">
+          {apps.map(({ id, name, icon: Icon, look }) => (
+            <button key={id} className={`tv-app-${look}`} aria-current={front === id ? 'page' : undefined} data-open={stack.includes(id) || undefined} onClick={() => show(id)}>
+              <i><Icon aria-hidden="true" /></i>{name}
+            </button>
+          ))}
+        </nav>
+      </div>
     </div>
   );
 }

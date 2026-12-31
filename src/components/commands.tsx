@@ -6,7 +6,7 @@ import { Project } from '../types';
 import Json from './Json';
 import { ExperienceList, ProjectList, SkillRows } from './Sections';
 
-export type OpenTarget = 'client' | 'docs' | 'plain';
+export type OpenTarget = 'postman' | 'swagger' | 'plain';
 export type Theme = 'dark' | 'light';
 
 export interface Context {
@@ -96,7 +96,7 @@ function Matches({ word, ctx }: { word: string; ctx: Context }) {
 }
 
 const opens: Record<string, string> = {
-  client: 'the API client', docs: 'the API docs', plain: 'the plain view', github: profileData.github, linkedin: profileData.linkedin,
+  postman: 'Postman', swagger: 'Swagger', plain: 'the plain view', github: profileData.github, linkedin: profileData.linkedin,
 };
 
 export const commands: Record<string, Command> = {
@@ -177,7 +177,7 @@ export const commands: Record<string, Command> = {
   },
   curl: {
     usage: '<path>',
-    about: 'call the API, for example: curl /v1/projects?tech=aws',
+    about: 'call the API, for example: curl /v1/projects?tech=rust',
     args: endpoints.map((e) => e.path),
     exec: async (arg, ctx) => {
       if (!arg) return <p>Which path? Try <Run command="curl /v1/profile" ctx={ctx} />.</p>;
@@ -187,7 +187,7 @@ export const commands: Record<string, Command> = {
           <p className="tv-curl">
             <span className={res.status === 200 ? 'tv-ok' : 'tv-bad'}>{res.status} {statusText[res.status]}</span>
             <span className="tv-soft">{res.ms} ms</span>
-            <button className="tv-link" onClick={() => ctx.open('client', arg)}>Open in API client</button>
+            <button className="tv-link" onClick={() => ctx.open('postman', arg)}>Open in Postman</button>
           </p>
           <Json value={res.body} />
         </>
@@ -195,13 +195,13 @@ export const commands: Record<string, Command> = {
     },
   },
   open: {
-    usage: '<client | docs | plain | github | linkedin>',
+    usage: '<postman | swagger | plain | github | linkedin>',
     about: 'open an app or a link',
     args: Object.keys(opens),
     exec: (arg, ctx) => {
       const target = arg.toLowerCase();
       if (!has(opens, target)) return <p>I can open {Object.keys(opens).join(', ')}.</p>;
-      if (target === 'client' || target === 'docs' || target === 'plain') {
+      if (target === 'postman' || target === 'swagger' || target === 'plain') {
         ctx.open(target);
         return <p>Opening {opens[target]}</p>;
       }
