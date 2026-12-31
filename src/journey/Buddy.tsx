@@ -66,17 +66,6 @@ const Arms = ({ halo }: { halo?: boolean }) => (
 /** Held or worn things. Each is drawn around its own (0, 0) and hidden until a pose asks for it. */
 const Things = () => (
   <>
-    <g data-prop="umbrella">
-      <path d="M0 6V-76" className="jr-dark-part" strokeWidth="3" strokeLinecap="round" />
-      <path d="M-52 -58a52 40 0 0 1 104 0q-9-8-17 0-9-8-18 0-8-7-17 0-9-7-17 0-9-8-18 0-8-8-17 0z" fill="#5b34e6" />
-      <path d="M-17 -58q0-28 17-40 17 12 17 40-8-7-17 0-9-7-17 0z" fill="#7a59f0" />
-    </g>
-    {[0, 1, 2, 3].map((i) => <path key={i} data-prop={`drop${i}`} d="M0 -5q5 7 0 9-5-2 0-9z" fill="#4a8fd6" />)}
-    <g data-prop="board">
-      <path d="M-14 24l-7 56M14 24l7 56" stroke="#8a5a2b" strokeWidth="4" strokeLinecap="round" />
-      <rect x="-31" y="-24" width="62" height="49" rx="4" fill="#1f5b4d" stroke="#8a5a2b" strokeWidth="4" />
-      <path d="M-20 -10l4 4 7-8M-20 7l4 4 7-8M-2 -8h20M-2 9h14" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    </g>
     <g data-prop="robot">
       <path d="M0 -20v-9" className="jr-dark-part" strokeWidth="3" /><circle cy="-31" r="4" fill="#f0a43a" />
       <rect x="-20" y="-20" width="40" height="31" rx="10" fill="#c2307f" /><rect x="-14" y="-13" width="28" height="16" rx="7" fill="#17153a" />

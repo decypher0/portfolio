@@ -12,66 +12,35 @@ export const education = {
 };
 
 // picture names are in dots.ts. Where a picture stands for a number, it has that many dots.
-export const work = {
-  intro: 'I look after the parts of an app that people never see but always notice when they break.',
+export const services = ['Zoom', 'DocuSign', 'PayPal', 'Stripe', 'Okta', 'Azure AD', 'AI chatbots', 'Vertex Tax', 'SurveySparrow'];
+
+export const work: { moments: { figure?: string; title: string; note?: string; picture: string; caption: string; race?: { before: number; after: number }; services?: string[] }[] } = {
   moments: [
-    {
-      title: 'Room for 5,000 people at once',
-      text: 'I built systems that more than 5,000 people can use at the same time, and brought server costs down by 25%.',
-      picture: 'crowd',
-      caption: 'Every dot is one person. There are 5,000.',
-    },
-    {
-      title: 'Signing in just works',
-      text: 'I designed the sign-in that connects to company accounts. It succeeds 99.8% of the time, with no security breaches in two years.',
-      picture: 'signins',
-      caption: 'Out of every 500 sign-ins, 499 go straight through.',
-    },
-    {
-      title: 'Less waiting',
-      text: 'I cut the response time of the main requests by 40%. Each bar takes as long to fill as the real request took.',
-      picture: 'waiting',
-      caption: 'Every dot is a thousandth of a second. The pale ones are the wait I removed.',
-      race: { before: 1200, after: 720 },
-    },
-    {
-      title: 'Less paperwork',
-      text: 'I connected tools like Zoom, DocuSign and Vertex Tax, so signature updates, survey replies and regional tax are handled automatically.',
-      picture: 'connected',
-      caption: 'Five outside services, connected to one system.',
-    },
+    { figure: '5,000+', title: 'people using it at the same time', note: 'And server costs went down by 25%.', picture: 'crowd', caption: 'Every dot is one person. There are 5,000.' },
+    { figure: '99.8%', title: 'of sign-ins go straight through', note: 'With no security breaches in two years.', picture: 'signins', caption: 'Out of every 500 sign-ins, 499 go straight through.' },
+    { figure: '40%', title: 'less waiting', picture: 'waiting', caption: 'Every dot is a thousandth of a second. The pale ones are the wait I removed.', race: { before: 1200, after: 720 } },
+    { title: 'Connected to the services companies already use', note: 'Payments, single sign-on, signatures, meetings and AI chat.', picture: 'connected', caption: "Some of the services I've connected.", services },
   ],
 };
 
-// scene is what the character does beside it: see chapters in poses.ts.
-export const projects: Record<string, { headline: string; text: string; scene: string; pictures: [string, string] }> = {
-  'proj-2': {
-    headline: 'Moving insurance claims along',
-    scene: 'umbrella',
-    pictures: ['2022', 'umbrella'],
-    text: 'A platform that handles more than 10,000 claims a month. Each claim now takes 40% less time to process, and the service is up 99.95% of the time.',
-  },
-  'proj-1': {
-    headline: 'Giving schools their time back',
-    scene: 'teach',
-    pictures: ['2023', 'school'],
-    text: 'Admissions, payments and attendance in one place, for 3 institutions and more than 5,000 people a month. It saves 60 hours of manual work every week.',
-  },
-  'proj-3': {
-    headline: 'A marketplace for used cars',
-    scene: 'drive',
-    pictures: ['car', 'car'],
-    text: 'I built the engine behind the site and the admin area where the cars on sale are managed.',
-  },
+// Papers published at college, oldest first. Each becomes a commit on a branch off Education.
+// The branch only shows once there is at least one.
+export interface Paper { title: string; where: string; when: string; about?: string; link?: string }
+export const papers: Paper[] = [];
+
+export const carResale = {
+  id: 'proj-3',
+  headline: 'A marketplace for used cars',
+  text: 'I built the engine behind the site and the admin area where the cars on sale are managed.',
 };
 
-// Oldest first, because the page is read as a journey.
-export const projectOrder = ['proj-2', 'proj-1', 'proj-3'];
-
-// His own projects, shown in the learning chapter. Titles, links and tools come from data.ts.
+// His own projects. Each gets a chapter and a closer look. Titles, dates, links and tools come from data.ts.
+// scene is what the character does beside it: see chapters in poses.ts.
 export const builds = [
   {
     id: 'proj-4',
+    scene: 'share',
+    pictures: ['pack', 'send'],
     summary: 'Hands a teammate your running project, database included, without putting it online.',
     headline: 'Share a working project, not just its files',
     text: 'Showing a teammate something you are still building usually means putting it online first. LocalSync sends a complete, working copy straight to their computer instead.',
@@ -85,6 +54,8 @@ export const builds = [
   },
   {
     id: 'proj-5',
+    scene: 'robot',
+    pictures: ['pick', 'chat'],
     summary: 'Lets anyone chat with open AI models for free, in their own Google account.',
     headline: 'Try AI models without paying or installing',
     text: 'Colab Model Chat is a website that lists open AI models by what they are good at. Each one opens as a chat that runs on a free Google computer.',
@@ -98,13 +69,18 @@ export const builds = [
   },
 ];
 
-export const skillsInPlainWords: Record<string, string> = {
-  Languages: 'What I write in',
-  Frameworks: 'What I build on',
-  Architecture: 'How I keep big systems manageable',
-  'API & Integrations': 'Getting different apps to talk',
-  'Messaging & Caching': 'Staying quick when it gets busy',
-  'Cloud & DevOps': 'Putting it online and keeping it there',
-  Databases: 'Where the information lives',
-  Tools: 'What I use every day',
-};
+// Names must exist in brands.tsx. The full list with versions is in the tech view.
+export const toolbox = [
+  { title: 'What I write in', items: ['Java', 'Python', 'JavaScript', 'SQL'] },
+  { title: 'What I build on', items: ['Spring Boot', 'Spring Cloud', 'Spring Security', 'Hibernate', 'FastAPI'] },
+  { title: 'Where the information lives', items: ['MySQL', 'PostgreSQL', 'DynamoDB', 'Redis', 'Kafka'] },
+  { title: 'Teaching it to think', items: ['PyTorch', 'scikit-learn', 'Pandas', 'LangChain', 'Hugging Face'] },
+  { title: 'Putting it online', items: ['AWS', 'Docker', 'Jenkins', 'GitHub Actions', 'Linux'] },
+  { title: 'What I use every day', items: ['IntelliJ IDEA', 'Postman', 'Swagger', 'JUnit', 'Liquibase'] },
+];
+
+// In public/resume.
+export const resumes = [
+  { title: 'Backend resume', file: 'resume/gaurav-habad-backend-resume.pdf' },
+  { title: 'AI engineer resume', file: 'resume/gaurav-habad-ai-engineer-resume.pdf' },
+];

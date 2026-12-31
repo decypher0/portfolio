@@ -21,7 +21,7 @@ const BUDDY_SCALE = { wide: 165 / 150, narrow: 86 / 150 };
 
 /** Defined for light and dark in journey.css. */
 const COLORS: Record<string, string> = Object.fromEntries(
-  ['main', 'education', 'work', 'projects', 'learning'].map((name) => [name, `var(--line-${name})`]),
+  ['main', 'education', 'work', 'projects', 'learning', 'papers'].map((name) => [name, `var(--line-${name})`]),
 );
 
 const curve = (s: Segment) => {
@@ -50,6 +50,7 @@ export function buildGraph(root: HTMLElement): Graph | null {
   const lanes: Record<Lane, number> = wide
     ? { main: width / 2, left: width / 2 - spread, right: width / 2 + spread }
     : { main: 24, left: 43, right: 62 };
+  const twigAt = (x: number) => (wide ? (x + lanes.main) / 2 : lanes.right);
   const bend = wide ? 130 : 80;
 
   const origin = root.querySelector('.jr-disc');
@@ -75,7 +76,20 @@ export function buildGraph(root: HTMLElement): Graph | null {
     const out: Segment = { y0, y1: y0 + bend, x0: lanes.main, x1: x, color };
     const back: Segment = { y0: y1 - bend, y1, x0: x, x1: lanes.main, color };
     route.push({ y0: y, y1: y0, x0: lanes.main, x1: lanes.main, color: COLORS.main });
-    route.push(out, { y0: out.y1, y1: back.y0, x0: x, x1: x, color }, back);
+    route.push(out);
+    let from = out.y1;
+    // A twig leaves the branch towards the main line and comes back to it.
+    section.querySelectorAll<HTMLElement>('[data-twig]').forEach((twig) => {
+      const area = twig.getBoundingClientRect();
+      const t0 = area.top - top, t1 = area.bottom - top, turn = bend * 0.6;
+      const tx = twigAt(x), tone = COLORS[twig.dataset.twig!];
+      const away: Segment = { y0: t0, y1: t0 + turn, x0: x, x1: tx, color: tone };
+      const home: Segment = { y0: t1 - turn, y1: t1, x0: tx, x1: x, color: tone };
+      route.push({ y0: from, y1: t0, x0: x, x1: x, color }, away, { y0: away.y1, y1: home.y0, x0: tx, x1: tx, color: tone }, home);
+      lines.push({ d: `${curve(away)}V${home.y0}`, color: tone }, { d: curve(home), color: tone });
+      from = t1;
+    });
+    route.push({ y0: from, y1: back.y0, x0: x, x1: x, color }, back);
     y = y1;
     lines.push({ d: `${curve(out)}V${back.y0}`, color }, { d: curve(back), color });
     // The job is still going, so its line keeps running beside everything until today.
@@ -89,12 +103,14 @@ export function buildGraph(root: HTMLElement): Graph | null {
 
   const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-commit]')).map((el) => {
     const section = el.closest<HTMLElement>('[data-branch]')!;
+    const twig = el.closest<HTMLElement>('[data-twig]');
+    const x = lanes[section.dataset.lane as Lane];
     const heading = (el.querySelector('h2, h3') ?? el).getBoundingClientRect();
     return {
       el,
-      x: lanes[section.dataset.lane as Lane],
+      x: twig ? twigAt(x) : x,
       y: heading.top - top + Math.min(heading.height / 2, wide ? 26 : 18),
-      color: COLORS[section.dataset.branch!],
+      color: COLORS[twig?.dataset.twig ?? section.dataset.branch!],
     };
   });
 

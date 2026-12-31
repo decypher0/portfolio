@@ -164,7 +164,6 @@ export const commands: Record<string, Command> = {
     exec: () => (
       <dl className="tv-help">
         <div><dt>Email</dt><dd><a href={`mailto:${profileData.email}`}>{profileData.email}</a></dd></div>
-        <div><dt>Phone</dt><dd><a href={`tel:${profileData.phone.replace(/[^+\d]/g, '')}`}>{profileData.phone}</a></dd></div>
         <div><dt>LinkedIn</dt><dd><External href={profileData.linkedin}>{profileData.linkedin}</External></dd></div>
         <div><dt>GitHub</dt><dd><External href={profileData.github}>{profileData.github}</External></dd></div>
       </dl>

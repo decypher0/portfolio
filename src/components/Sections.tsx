@@ -17,7 +17,6 @@ export function ProfileFacts({ profile }: { profile: Profile }) {
         <dt>Contact</dt>
         <dd className="tv-links">
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <a href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}>{profile.phone}</a>
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         </dd>

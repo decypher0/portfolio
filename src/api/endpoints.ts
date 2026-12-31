@@ -24,7 +24,7 @@ export const endpoints: Endpoint[] = [
     params: [],
     returns: 'object',
     fields: [
-      ['name', 'string'], ['title', 'string'], ['email', 'string'], ['phone', 'string'],
+      ['name', 'string'], ['title', 'string'], ['email', 'string'],
       ['summary', 'string'], ['education', 'string'], ['github', 'url'], ['linkedin', 'url'],
     ],
   },

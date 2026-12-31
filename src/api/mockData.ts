@@ -5,7 +5,6 @@ export const profileData: Profile = {
   title: "Senior Full Stack Engineer",
   summary: "Architecting software solutions with a focus on scalable backends and highly interactive user interfaces. Passionate about system design, code quality, and performance monitoring.",
   email: "john.doe@example.com",
-  phone: "+1-555-0100",
   education: "B.S. in Computer Science",
   github: "https://github.com/johndoe",
   linkedin: "https://linkedin.com/in/johndoe"
