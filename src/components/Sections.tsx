@@ -56,6 +56,9 @@ export function SkillRows({ skills }: { skills: SkillCategory[] }) {
   );
 }
 
+/** Projects without a public link hold "#" as a placeholder. */
+const hasLink = (url?: string) => !!url && url !== '#';
+
 export function ProjectList({ projects }: { projects: Project[] }) {
   if (projects.length === 0) return <p className="tv-soft">No projects match this request.</p>;
   return (
@@ -70,6 +73,10 @@ export function ProjectList({ projects }: { projects: Project[] }) {
             <p className="tv-lead"><Figures text={p.description} /></p>
             <ul>{p.architectureDecisions.map((d) => <li key={d}><Figures text={d} /></li>)}</ul>
             <ul className="tv-inline tv-stack" aria-label="Built with">{p.techStack.map((t) => <li key={t}>{t}</li>)}</ul>
+            <p className="tv-links">
+              {hasLink(p.githubLink) && <a href={p.githubLink} target="_blank" rel="noopener noreferrer">Code on GitHub</a>}
+              {hasLink(p.liveLink) && <a href={p.liveLink} target="_blank" rel="noopener noreferrer">See it live</a>}
+            </p>
           </div>
         </article>
       ))}

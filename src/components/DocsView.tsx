@@ -1,6 +1,7 @@
-import { FormEvent, useState } from 'react';
-import { ApiResponse, BASE_URL, Endpoint, endpoints, request, statusText } from '../api/endpoints';
+import { FormEvent, useEffect, useRef, useState } from 'react';
+import { ApiResponse, BASE_URL, Endpoint, EndpointId, endpoints, request, statusText } from '../api/endpoints';
 import { experienceData, profileData, projectsData, skillsData } from '../api/data';
+import EndpointMenu from './EndpointMenu';
 import Json from './Json';
 
 const examples = {
@@ -68,14 +69,37 @@ function EndpointDoc({ endpoint }: { endpoint: Endpoint }) {
 }
 
 export default function DocsView() {
+  const [current, setCurrent] = useState<EndpointId>('profile');
+  const pane = useRef<HTMLDivElement>(null);
+
+  // Mark the endpoint being read in the menu.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setCurrent(e.target.id as EndpointId); }),
+      { root: pane.current, rootMargin: '-25% 0px -74% 0px' },
+    );
+    pane.current?.querySelectorAll('.tv-doc').forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const choose = (id: EndpointId) => {
+    const el = document.getElementById(id);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (el) pane.current?.scrollTo({ top: el.offsetTop, behavior: reduced ? 'instant' : 'smooth' });
+    setCurrent(id);
+  };
+
   return (
-    <>
-      <header className="tv-doc-intro">
-        <h1>Portfolio API</h1>
-        <p className="tv-lead">Four read-only endpoints that describe my work. No key needed.</p>
-        <p><span className="tv-soft">Base URL</span> <code>{BASE_URL}</code></p>
-      </header>
-      {endpoints.map((e) => <EndpointDoc key={e.id} endpoint={e} />)}
-    </>
+    <div className="tv-split">
+      <EndpointMenu current={current} onChoose={choose} />
+      <div className="tv-pane" ref={pane}>
+        <header className="tv-doc-intro">
+          <h2>Portfolio API</h2>
+          <p className="tv-lead">Four read-only endpoints that describe my work. No key needed.</p>
+          <p><span className="tv-soft">Base URL</span> <code>{BASE_URL}</code></p>
+        </header>
+        {endpoints.map((e) => <EndpointDoc key={e.id} endpoint={e} />)}
+      </div>
+    </div>
   );
 }
