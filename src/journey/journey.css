@@ -161,7 +161,7 @@ html[data-theme='dark'] .jr {
 
 .jr-branch { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: start; padding: 170px 4vw 190px; }
 .jr-branch + .jr-branch { margin-top: 40px; }
-.jr-content { --off: calc(min(170px, 12vw) + 72px); display: grid; gap: 4.5rem; }
+.jr-content { --off: calc(min(170px, 12vw) + 72px); --gap: 4.5rem; display: grid; gap: var(--gap); }
 .jr-lane-left .jr-content { grid-column: 1; padding-right: var(--off); }
 .jr-lane-right .jr-content { grid-column: 2; padding-left: var(--off); }
 /* The half without text. It stays in view while the chapter scrolls past. */
@@ -174,10 +174,10 @@ html[data-theme='dark'] .jr {
   position: relative; height: min(56vh, 34rem);
 }
 .jr-dots canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.jr-dots span { position: absolute; transform: translateX(-50%); font-size: 1.0625rem; font-weight: 600; white-space: nowrap; }
+.jr-dots-box > span { position: absolute; transform: translateX(-50%); font-size: 1.0625rem; font-weight: 600; white-space: nowrap; }
 .jr-dots figcaption { margin: 1.25rem auto 0; max-width: 26rem; text-align: center; color: var(--soft); text-wrap: balance; animation: jr-in 0.5s; }
 @keyframes jr-in { from { opacity: 0; } }
-.jr-label { justify-self: start; align-self: start; margin-bottom: -3.5rem; padding: 0.15rem 0.85rem; border-radius: 999px; color: #fff; background: var(--c); font-size: 1rem; font-weight: 600; }
+.jr-label { justify-self: start; align-self: start; margin-bottom: calc(1rem - var(--gap)); padding: 0.15rem 0.85rem; border-radius: 999px; color: #fff; background: var(--c); font-size: 1rem; font-weight: 600; }
 .jr-is-education { --c: #5b34e6; --line: var(--line-education); }
 .jr-is-work { --c: #a3611a; --line: #a3611a; }
 .jr-is-projects { --c: #0b7568; --line: #0b7568; }
@@ -198,9 +198,58 @@ html[data-theme='dark'] .jr-is-learning { --line: var(--line-learning); }
 @keyframes jr-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .jr-race button { margin-top: 0.75rem; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.25em; font-size: 1.0625rem; }
 
-.jr-skills { margin-top: 1.5rem; display: grid; gap: 1.1rem; }
-.jr-skills dt { font-weight: 600; }
-.jr-skills dd { margin: 0; color: var(--soft); }
+/* Room for each picture beside the numbers to be seen */
+@media (min-width: 900px) { .jr-stats .jr-content { --gap: min(26vh, 13rem); padding-bottom: 16vh; } }
+.jr .jr-content .jr-stat { font-size: 1.5rem; line-height: 1.2; max-width: 22rem; }
+.jr-stat b { display: block; color: var(--line); font-size: clamp(3.75rem, 7vw, 6.5rem); line-height: 0.95; letter-spacing: -0.05em; }
+
+.jr-brand { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; font-size: 1.5rem; }
+html[data-theme='dark'] .jr-brand { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16); }
+.jr-dots-box > .jr-service { transform: translate(-50%, -1.375rem); display: grid; justify-items: center; gap: 0.3rem; font-size: 1rem; animation: jr-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards; }
+@keyframes jr-pop { from { opacity: 0; scale: 0.4; } }
+.jr-services { display: none; }
+
+.jr-toolbox { margin-top: 1.75rem; display: grid; gap: 1.35rem; }
+.jr .jr-toolbox h3 { font-size: 1.1875rem; margin-bottom: 0.6rem; }
+.jr-toolbox h3 span { margin-left: 0.6rem; color: var(--line); }
+.jr-toolbox ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.jr-toolbox button { display: block; padding: 0; border: 0; background: none; border-radius: 0.9rem; transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.5); }
+.jr-toolbox button:hover, .jr-toolbox button:focus-visible { transform: translateY(-5px); }
+.jr-toolbox .jr-brand { width: 3.25rem; height: 3.25rem; border-radius: 0.9rem; font-size: 1.75rem; }
+
+/* A small app being built, one language at a time */
+.jr-builder { margin: 0; }
+.jr-aside .jr-builder { position: sticky; top: 14vh; margin-top: -60px; }
+.jr-narrow { display: none; }
+.jr-editor { padding: 1rem 1.25rem 1.25rem; border-radius: 20px; background: #17153a; color: #f1effc; }
+html[data-theme='dark'] .jr-editor { background: #1f1b3d; }
+.jr-tabs { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+.jr-tabs button { padding: 0; border: 0; border-radius: 0.6rem; background: none; opacity: 0.45; transition: opacity 0.2s, transform 0.2s; }
+.jr-tabs button:hover { opacity: 0.8; }
+.jr-tabs button[aria-pressed='true'] { opacity: 1; transform: scale(1.12); }
+.jr-tabs .jr-brand { display: grid; width: 2.1rem; height: 2.1rem; border-radius: 0.6rem; font-size: 1.2rem; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16); }
+.jr-tabs > span { margin-left: auto; font-weight: 600; }
+.jr-editor pre { height: 8.25em; margin: 0; overflow: hidden; font: 0.9375rem/1.6 ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+.jr-editor code { font: inherit; color: inherit; background: none; padding: 0; }
+.jr-editor i { font-style: normal; }
+.jr-tok-word { color: #b9a5ff; } .jr-tok-text { color: #f0b46c; } .jr-tok-mark { color: #63d3c2; }
+.jr-editor code b { display: inline-block; width: 0.5em; height: 1.1em; margin-left: 1px; vertical-align: text-bottom; background: #f1effc; animation: jr-caret 1s steps(1) infinite; }
+@keyframes jr-caret { 50% { opacity: 0; } }
+.jr-app { position: relative; margin: -14px 1.5rem 0; padding: 1rem 1.25rem 1.1rem; border: 2px dashed var(--track); border-radius: 20px; background: var(--paper); font-size: 1rem; transition: border-color 0.4s, box-shadow 0.4s; }
+.jr-app-styled { border: 2px solid var(--line); box-shadow: 0 18px 40px rgb(23 21 58 / 0.16); }
+.jr-app-bar { display: flex; justify-content: space-between; align-items: center; min-height: 2rem; font-size: 1.25rem; }
+.jr-app-bar em { padding: 0.1rem 0.7rem; border-radius: 999px; background: #0b7568; color: #fff; font-size: 0.9375rem; font-style: normal; font-weight: 600; }
+.jr-app ul { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+.jr-app li { display: grid; grid-template-columns: 1fr 1fr 6.5rem; align-items: center; padding: 0.4rem 0; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.jr-app-styled li { font-family: inherit; border-top: 1px solid var(--track); }
+.jr-app mark { justify-self: end; color: var(--ink); background: none; font-weight: 600; }
+.jr-app-styled mark { padding: 0.05rem 0.6rem; border-radius: 999px; background: var(--track); }
+.jr-app-styled mark[data-ok] { background: #0b7568; color: #fff; }
+.jr-app p { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.7rem; padding: 0.6rem 0.75rem; border-radius: 14px; background: var(--track); line-height: 1.35; }
+.jr-app p .jr-brand { flex: none; width: 2.1rem; height: 2.1rem; font-size: 1.15rem; }
+.jr-part { opacity: 0; transform: translateY(10px) scale(0.96); transition: opacity 0.35s, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+.jr-part-on { opacity: 1; transform: none; }
+.jr-builder figcaption { margin-top: 1rem; text-align: center; color: var(--soft); }
 
 .jr-today { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.25rem; min-height: 100vh; min-height: 100svh; padding: 190px 4vw 5rem; }
 .jr-today-node { width: 28px; height: 28px; margin-bottom: 3rem; border-radius: 50%; background: var(--ink); }
@@ -269,9 +318,22 @@ html[data-theme='dark'] .jr-is-learning { --line: var(--line-learning); }
 
   .jr-branch { display: block; padding: 110px 1.5rem 120px 96px; }
   .jr-branch + .jr-branch { margin-top: 10px; }
-  .jr-lane-left .jr-content, .jr-lane-right .jr-content { padding: 0; gap: 3.25rem; }
-  .jr-label { margin-bottom: -2.4rem; }
+  .jr-lane-left .jr-content, .jr-lane-right .jr-content { --gap: 3.25rem; padding: 0; }
+  .jr-label { margin-bottom: calc(0.85rem - var(--gap)); }
   .jr-aside { display: none; }
+  .jr-narrow { display: block; margin-top: 2.5rem; }
+  .jr-services { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 0.5rem; }
+  .jr-services li { display: grid; justify-items: center; gap: 0.3rem; text-align: center; font-size: 0.9375rem; line-height: 1.2; }
+  .jr .jr-content .jr-stat { font-size: 1.375rem; }
+  .jr-toolbox ul { gap: 0.6rem; }
+  .jr-toolbox .jr-brand { width: 2.75rem; height: 2.75rem; font-size: 1.5rem; }
+  .jr-editor { padding: 0.85rem 0.9rem 1rem; }
+  .jr-editor pre { font-size: 0.6875rem; }
+  .jr-tabs { gap: 0.35rem; }
+  .jr-tabs .jr-brand { width: 1.75rem; height: 1.75rem; font-size: 1rem; }
+  .jr-tabs > span { font-size: 0.9375rem; }
+  .jr-app { margin: -12px 0.5rem 0; padding: 0.8rem 0.85rem; font-size: 0.9375rem; }
+  .jr-app li { grid-template-columns: 1fr 1fr auto; }
   .jr-today { align-items: flex-start; text-align: left; padding: 120px 1.5rem 4rem 96px; }
   .jr-today-node { position: absolute; left: 10px; top: 124px; margin: 0; }
   .jr-actions { justify-content: flex-start; }
@@ -287,6 +349,8 @@ html[data-theme='dark'] .jr-is-learning { --line: var(--line-learning); }
 
 @media (prefers-reduced-motion: reduce) {
   .jr-dots figcaption { animation: none; }
+  .jr-dots-box > .jr-service { animation: none; }
+  .jr-part, .jr-toolbox button { transition: none; }
   .jr-blink { animation: none; }
   .jr-race-bars b { animation: none; transform: scaleX(1); }
   .jr-dot, .jr-buddy { transition: none; }

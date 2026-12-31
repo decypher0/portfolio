@@ -1,23 +1,28 @@
 import { ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { experienceData, profileData, projectsData, skillsData } from '../api/data';
+import { experienceData, profileData, projectsData } from '../api/data';
 import Portrait from './Portrait';
 import Buddy, { Ride } from './Buddy';
 import DotPicture from './DotPicture';
+import Builder from './Builder';
+import { Brand } from './brands';
 import Explorer from './Explorer';
+import Toolbox from './Toolbox';
 import ThemeButton from './ThemeButton';
 import { Graph, Lane, buildGraph, xAt } from './graph';
 import { useTheme } from './theme';
-import { builds, education, projectOrder, projects, skillsInPlainWords, work } from './story';
+import { builds, education, projectOrder, projects, resumes, work } from './story';
 
 const job = experienceData[0];
 const orderedProjects = projectOrder.flatMap((id) => projectsData.filter((p) => p.id === id));
 
-function Branch({ name, label, lane, scene, pictures, arrived, children }: {
+function Branch({ name, label, lane, scene, pictures = [{ name: 'spark' }], arrived, aside, children }: {
   name: string; label: string; lane: Lane; scene: string; children: ReactNode;
   /** What fills the other half on wide screens: one per commit, in order. The first shows from the start. */
-  pictures: { name: string; caption?: string }[];
+  pictures?: { name: string; caption?: string }[];
   /** Replaces the first picture once its commit is reached. */
   arrived?: { name: string };
+  /** Something to show there instead of pictures. */
+  aside?: ReactNode;
 }) {
   const section = useRef<HTMLElement>(null);
   const [passed, setPassed] = useState(0);
@@ -30,12 +35,12 @@ function Branch({ name, label, lane, scene, pictures, arrived, children }: {
   }, []);
   const picture = passed && arrived ? arrived : pictures[Math.min(Math.max(0, passed - 1), pictures.length - 1)];
   return (
-    <section ref={section} className={`jr-branch jr-lane-${lane} jr-is-${name}`} data-branch={name} data-lane={lane} data-scene={scene}>
+    <section ref={section} className={`jr-branch jr-lane-${lane} jr-is-${name}${pictures.length > 3 ? ' jr-stats' : ''}`} data-branch={name} data-lane={lane} data-scene={scene}>
       <div className="jr-content">
         <p className="jr-label">{label}</p>
         {children}
       </div>
-      <div className="jr-aside"><DotPicture {...picture} /></div>
+      <div className="jr-aside">{aside ?? <DotPicture {...picture} />}</div>
     </section>
   );
 }
@@ -160,13 +165,13 @@ export default function Journey() {
           <div data-commit>
             <h2>I joined {job.company}</h2>
             <p className="jr-when">{job.role}, {job.period.replace(' - ', ' to ').replace('Present', 'today')}</p>
-            <p>{work.intro}</p>
           </div>
           {work.moments.map((m) => (
             <div data-commit key={m.title}>
-              <h3>{m.title}</h3>
-              <p>{m.text}</p>
+              <h3 className={m.figure && 'jr-stat'}>{m.figure && <b>{m.figure}</b>} {m.title}</h3>
+              {m.note && <p>{m.note}</p>}
               {m.race && <Race {...m.race} />}
+              {m.services && <ul className="jr-services">{m.services.map((s) => <li key={s}><Brand name={s} />{s}</li>)}</ul>}
             </div>
           ))}
         </Branch>
@@ -181,24 +186,18 @@ export default function Journey() {
           </Branch>
         ))}
 
-        <Branch name="work" label="Work" lane="right" scene="juggle" pictures={[{ name: 'code' }]}>
+        <Branch name="work" label="Work" lane="right" scene="juggle" aside={<Builder />}>
           <div data-commit>
             <h2>The tools I work with</h2>
-            <dl className="jr-skills">
-              {skillsData.map((s) => (
-                <div key={s.category}>
-                  <dt>{skillsInPlainWords[s.category] ?? s.category}</dt>
-                  <dd>{s.items.join(', ')}</dd>
-                </div>
-              ))}
-            </dl>
+            <Toolbox />
+            <div className="jr-narrow"><Builder /></div>
           </div>
         </Branch>
 
-        <Branch name="learning" label="Learning now" lane="left" scene="robot" pictures={[{ name: 'spark' }, ...builds.map((b) => ({ name: b.steps[b.id === 'proj-4' ? 1 : 2].picture }))]}>
+        <Branch name="learning" label="AI" lane="left" scene="robot" pictures={[{ name: 'spark' }, ...builds.map((b) => ({ name: b.steps[b.id === 'proj-4' ? 1 : 2].picture }))]}>
           <div data-commit>
-            <h2>Next up, AI</h2>
-            <p>I'm learning AI and machine learning, so the systems I build can do more of the thinking. These are two things I've built along the way.</p>
+            <h2>Building with AI</h2>
+            <p>Alongside backend work, I build with machine learning and language models. These are two things I've made.</p>
           </div>
           {builds.map((b, i) => (
             <div data-commit key={b.id}>
@@ -218,9 +217,12 @@ export default function Journey() {
           <div className="jr-actions">
             <a className="jr-btn" href={`mailto:${profileData.email}`}>Email me</a>
             <a className="jr-btn jr-btn-quiet" href={profileData.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a className="jr-btn jr-btn-quiet" href={`tel:${profileData.phone.replace(/-/g, '')}`}>Call me</a>
+            <a className="jr-btn jr-btn-quiet" href={profileData.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
-          <p className="jr-details">{profileData.email}<br />{profileData.phone}</p>
+          <div className="jr-actions" id="resume">
+            {resumes.map((r) => <a key={r.file} className="jr-btn jr-btn-quiet" href={import.meta.env.BASE_URL + r.file} download>{r.title} (PDF)</a>)}
+          </div>
+          <p className="jr-details">{profileData.email}</p>
           <p>Curious how it works underneath? <a href="#tech">Open the tech view</a></p>
         </section>
       </main>

@@ -1,8 +1,10 @@
 // Pictures made of dots. Each returns where its dots go inside a box of w by h.
 // When a picture stands for a number, the number of dots is that number.
 
+import { services as tools } from './story';
+
 export interface Dot { x: number; y: number; r: number; pale?: boolean; accent?: boolean }
-export interface Label { x: number; y: number; text: string }
+export interface Label { x: number; y: number; text: string; brand?: boolean }
 export interface Picture { dots: Dot[]; labels?: Label[] }
 
 /** Exactly n dots in rows that fill the box. */
@@ -61,7 +63,6 @@ const text = (value: string) => (w: number, h: number): Picture => ({
   }, 40),
 });
 
-const tools = ['Zoom', 'DocuSign', 'Vertex Tax', 'Survey Sparrow', 'Verisk'];
 function connected(w: number, h: number): Picture {
   const dots: Dot[] = [], labels: Label[] = [];
   const size = Math.min(w, h);
@@ -74,16 +75,15 @@ function connected(w: number, h: number): Picture {
   blob(w / 2, h / 2, size * 0.13, true);
   tools.forEach((name, i) => {
     const a = (i / tools.length) * Math.PI * 2 - Math.PI / 2;
-    const cx = w / 2 + Math.cos(a) * Math.min(w * 0.38, size * 0.52), cy = h / 2 + Math.sin(a) * size * 0.35;
-    blob(cx, cy, size * 0.075, false);
-    for (let k = 0.3; k < 0.8; k += 0.045) dots.push({ x: w / 2 + (cx - w / 2) * k, y: h / 2 + (cy - h / 2) * k, r: 1.7 });
-    labels.push({ x: cx, y: cy + size * 0.075 + 16, text: name });
+    const cx = w / 2 + Math.cos(a) * Math.min(w * 0.42, size * 0.62), cy = h / 2 + Math.sin(a) * size * 0.38;
+    for (let k = 0.27; k < 0.84; k += 0.035) dots.push({ x: w / 2 + (cx - w / 2) * k, y: h / 2 + (cy - h / 2) * k, r: 1.7 });
+    labels.push({ x: cx, y: cy, text: name, brand: true });
   });
   return { dots, labels };
 }
 
 export const pictures: Record<string, (w: number, h: number) => Picture> = {
-  2017: text('2017'), 2022: text('2022'), 2023: text('2023'),
+  2017: text('2017'), 2022: text('2022'), 2024: text('2024'),
   cap: shape('M50 22L98 43 50 64 2 43zM22 56l28 13 28-13v17q-28 16-56 0z', 'M88 47h4v22h-4zM85 69h10v10h-10z'),
   crowd: (w, h) => ({ dots: grid(5000, w, h) }),
   signins: (w, h) => ({ dots: grid(500, w, h).map((d, i) => ({ ...d, accent: i === 312 })) }),
