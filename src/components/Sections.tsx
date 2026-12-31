@@ -75,7 +75,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
             <ul className="tv-inline tv-stack" aria-label="Built with">{p.techStack.map((t) => <li key={t}>{t}</li>)}</ul>
             <p className="tv-links">
               {hasLink(p.githubLink) && <a href={p.githubLink} target="_blank" rel="noopener noreferrer">Code on GitHub</a>}
-              {hasLink(p.liveLink) && <a href={p.liveLink} target="_blank" rel="noopener noreferrer">See it live</a>}
+              {hasLink(p.liveLink) && <a href={p.liveLink} target="_blank" rel="noopener noreferrer">{p.liveLink!.includes('/releases') ? 'Download' : 'See it live'}</a>}
             </p>
           </div>
         </article>
