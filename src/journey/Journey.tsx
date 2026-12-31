@@ -1,23 +1,41 @@
-import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { experienceData, profileData, projectsData, skillsData } from '../api/data';
 import Cutout from './Cutout';
 import Buddy, { Ride } from './Buddy';
+import DotPicture from './DotPicture';
+import Explorer from './Explorer';
+import ThemeButton from './ThemeButton';
 import { Graph, Lane, buildGraph, xAt } from './graph';
-import { education, projectOrder, projects, skillsInPlainWords, work } from './story';
+import { useTheme } from './theme';
+import { builds, education, projectOrder, projects, skillsInPlainWords, work } from './story';
 
 const job = experienceData[0];
 const orderedProjects = projectOrder.flatMap((id) => projectsData.filter((p) => p.id === id));
 
-function Branch({ name, label, lane, scene, year, children }: {
-  name: string; label: string; lane: Lane; scene: string; year?: string; children: ReactNode;
+function Branch({ name, label, lane, scene, pictures, arrived, children }: {
+  name: string; label: string; lane: Lane; scene: string; children: ReactNode;
+  /** What fills the other half on wide screens: one per commit, in order. The first shows from the start. */
+  pictures: { name: string; caption?: string }[];
+  /** Replaces the first picture once its commit is reached. */
+  arrived?: { name: string };
 }) {
+  const section = useRef<HTMLElement>(null);
+  const [passed, setPassed] = useState(0);
+  useEffect(() => {
+    // The page announces commits as the line reaches them.
+    const el = section.current!;
+    const count = () => setPassed(el.querySelectorAll('.jr-passed').length);
+    el.addEventListener('commits', count);
+    return () => el.removeEventListener('commits', count);
+  }, []);
+  const picture = passed && arrived ? arrived : pictures[Math.min(Math.max(0, passed - 1), pictures.length - 1)];
   return (
-    <section className={`jr-branch jr-lane-${lane} jr-is-${name}`} data-branch={name} data-lane={lane} data-scene={scene}>
+    <section ref={section} className={`jr-branch jr-lane-${lane} jr-is-${name}`} data-branch={name} data-lane={lane} data-scene={scene}>
       <div className="jr-content">
         <p className="jr-label">{label}</p>
         {children}
       </div>
-      {year && <p className="jr-year" aria-hidden="true">{year}</p>}
+      <div className="jr-aside"><DotPicture {...picture} /></div>
     </section>
   );
 }
@@ -42,6 +60,9 @@ export default function Journey() {
   const mini = useRef<HTMLDivElement>(null);
   const ride = useRef<Ride>({ chapter: 'hello', side: 1, wide: true, reach: 170, visible: false, y: 0 });
   const contact = useRef<HTMLElement>(null);
+  const [exploring, setExploring] = useState<number | null>(null);
+  const explore = useCallback((i: number | null) => setExploring(i), []);
+  const [theme, toggleTheme] = useTheme();
   const [graph, setGraph] = useState<Graph | null>(null);
 
   // Redraw whenever text wraps differently: resize, font load, zoom.
@@ -62,7 +83,12 @@ export default function Journey() {
       const top = root.current!.getBoundingClientRect().top;
       const y = Math.min(graph.end, window.innerHeight * 0.55 - top);
       reveal.current?.setAttribute('height', String(Math.max(0, y)));
-      graph.dots.forEach((dot) => dot.el.classList.toggle('jr-passed', y >= dot.y));
+      graph.dots.forEach((dot) => {
+        const on = y >= dot.y;
+        if (dot.el.classList.contains('jr-passed') === on) return;
+        dot.el.classList.toggle('jr-passed', on);
+        dot.el.closest('[data-branch]')?.dispatchEvent(new Event('commits'));
+      });
       root.current!.querySelectorAll('[data-dot]').forEach((node, i) => {
         node.classList.toggle('jr-dot-on', y >= graph.dots[i].y);
       });
@@ -92,16 +118,17 @@ export default function Journey() {
         <nav>
           <button type="button" onClick={() => contact.current?.scrollIntoView({ block: 'center' })}>Contact</button>
           <a href="#tech">Tech view</a>
+          <ThemeButton theme={theme} toggle={toggleTheme} />
         </nav>
       </header>
 
       {graph && (
         <svg className="jr-graph" width={graph.width} height={graph.height} aria-hidden="true">
           <defs><clipPath id="jr-reveal"><rect ref={reveal} x="0" y="0" width={graph.width} height="0" /></clipPath></defs>
-          <g className="jr-lines jr-lines-ahead">{graph.lines.map((l, i) => <path key={i} d={l.d} stroke={l.color} />)}</g>
-          <g className="jr-lines" clipPath="url(#jr-reveal)">{graph.lines.map((l, i) => <path key={i} d={l.d} stroke={l.color} />)}</g>
+          <g className="jr-lines jr-lines-ahead">{graph.lines.map((l, i) => <path key={i} d={l.d} style={{ stroke: l.color }} />)}</g>
+          <g className="jr-lines" clipPath="url(#jr-reveal)">{graph.lines.map((l, i) => <path key={i} d={l.d} style={{ stroke: l.color }} />)}</g>
           {graph.dots.map((d, i) => (
-            <circle key={i} data-dot className="jr-dot" cx={d.x} cy={d.y} r="9" stroke={d.color} style={{ color: d.color }} />
+            <circle key={i} data-dot className="jr-dot" cx={d.x} cy={d.y} r="9" style={{ color: d.color }} />
           ))}
         </svg>
       )}
@@ -117,7 +144,7 @@ export default function Journey() {
           </div>
         </section>
 
-        <Branch name="education" label="Education" lane="left" scene="read" year={education.start.year}>
+        <Branch name="education" label="Education" lane="left" scene="read" pictures={[{ name: '2017' }, { name: 'cap' }]}>
           <div data-commit>
             <h2>{education.start.title}</h2>
             <p className="jr-when">{education.start.when}</p>
@@ -129,7 +156,7 @@ export default function Journey() {
           </div>
         </Branch>
 
-        <Branch name="work" label="Work" lane="right" scene="type" year={work.year}>
+        <Branch name="work" label="Work" lane="right" scene="type" pictures={[{ name: '2022' }, ...work.moments.map((m) => ({ name: m.picture, caption: m.caption }))]}>
           <div data-commit>
             <h2>I joined {job.company}</h2>
             <p className="jr-when">{job.role}, {job.period.replace(' - ', ' to ').replace('Present', 'today')}</p>
@@ -145,7 +172,7 @@ export default function Journey() {
         </Branch>
 
         {orderedProjects.map((p) => (
-          <Branch key={p.id} name="projects" label="Project" lane="left" scene={projects[p.id].scene} year={p.date?.split(' ').pop()}>
+          <Branch key={p.id} name="projects" label="Project" lane="left" scene={projects[p.id].scene} pictures={[{ name: projects[p.id].pictures[0] }]} arrived={{ name: projects[p.id].pictures[1] }}>
             <div data-commit>
               <h2>{projects[p.id].headline}</h2>
               <p className="jr-when">{p.title}{p.date && `, ${p.date}`}</p>
@@ -154,7 +181,7 @@ export default function Journey() {
           </Branch>
         ))}
 
-        <Branch name="work" label="Work" lane="right" scene="juggle">
+        <Branch name="work" label="Work" lane="right" scene="juggle" pictures={[{ name: 'code' }]}>
           <div data-commit>
             <h2>The tools I work with</h2>
             <dl className="jr-skills">
@@ -168,11 +195,20 @@ export default function Journey() {
           </div>
         </Branch>
 
-        <Branch name="learning" label="Learning now" lane="left" scene="robot">
+        <Branch name="learning" label="Learning now" lane="left" scene="robot" pictures={[{ name: 'spark' }, ...builds.map((b) => ({ name: b.steps[b.id === 'proj-4' ? 1 : 2].picture }))]}>
           <div data-commit>
             <h2>Next up, AI</h2>
-            <p>I'm learning AI and machine learning, so the systems I build can do more of the thinking.</p>
+            <p>I'm learning AI and machine learning, so the systems I build can do more of the thinking. These are two things I've built along the way.</p>
           </div>
+          {builds.map((b, i) => (
+            <div data-commit key={b.id}>
+              <h3>{projectsData.find((p) => p.id === b.id)!.title}</h3>
+              <p>{b.summary}</p>
+              <button type="button" className="jr-btn jr-explore" onClick={() => explore(i)}>
+                Explore {projectsData.find((p) => p.id === b.id)!.title}
+              </button>
+            </div>
+          ))}
         </Branch>
 
         <section className="jr-today" ref={contact} data-scene="hello">
@@ -188,6 +224,7 @@ export default function Journey() {
           <p>Curious how it works underneath? <a href="#tech">Open the tech view</a></p>
         </section>
       </main>
+      <Explorer index={exploring} onIndex={explore} />
     </div>
   );
 }
