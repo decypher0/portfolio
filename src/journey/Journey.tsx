@@ -1,6 +1,6 @@
 import { ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { experienceData, profileData, projectsData, skillsData } from '../api/data';
-import Cutout from './Cutout';
+import Portrait from './Portrait';
 import Buddy, { Ride } from './Buddy';
 import DotPicture from './DotPicture';
 import Explorer from './Explorer';
@@ -137,7 +137,7 @@ export default function Journey() {
       <main>
         <section className="jr-hero">
           <h1>Hi, I'm Gaurav.</h1>
-          <Cutout />
+          <Portrait />
           <div className="jr-hero-text">
             <p className="jr-hero-lead">I build the part of an app you never see.</p>
             <p>Scroll down and follow the line. Each branch is a chapter of how I got here.</p>

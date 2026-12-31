@@ -14,9 +14,9 @@ export default function Cutout() {
   useGaze(img, look);
 
   return (
-    <div className="jr-cutout">
-      <div className="jr-disc" />
+    <span className="jr-cutout">
+      <span className="jr-disc" />
       <img ref={img} src={photo} width={900} height={1000} alt="Gaurav Habad, smiling, in a tan blazer" />
-    </div>
+    </span>
   );
 }

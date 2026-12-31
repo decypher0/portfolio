@@ -75,6 +75,7 @@ html[data-theme='dark'] .jr {
 
 /* Cutout: the disc is the first commit, and the photo stands in it with the head breaking out. */
 .jr-cutout {
+  display: block;
   --d: 380px;
   position: relative;
   width: var(--d);
@@ -87,6 +88,9 @@ html[data-theme='dark'] .jr {
   position: absolute; left: -6%; bottom: -8%; width: 112%; height: auto; max-width: none;
   transform-origin: 50% 85%; will-change: transform;
 }
+
+.jr .jr-portrait { display: block; padding: 0; background: none; border: 0; }
+.jr-portrait canvas { position: absolute; left: -4%; bottom: -6%; width: 108%; height: calc(var(--d) * 1.18); visibility: hidden; }
 
 /* Landing */
 .jr-landing { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
@@ -256,7 +260,8 @@ html[data-theme='dark'] .jr-is-learning { --line: var(--line-learning); }
   .jr .jr-hero h1 { font-size: 3.25rem; }
   .jr-hero-text { order: 1; margin-top: 1rem; }
   .jr-hero-lead { font-size: 1.5rem; margin-bottom: 0.6rem; }
-  .jr-hero .jr-cutout { --d: min(72vw, 38vh); order: 2; align-self: center; margin-top: 1.5rem; }
+  .jr-hero .jr-cutout { --d: min(72vw, 38vh); }
+  .jr-portrait { order: 2; align-self: center; margin-top: 1.5rem; }
 
   .jr-buddy { width: 57.33px; height: 86px; left: -28.67px; top: -86px; }
   .jr-lines path { stroke-width: 4; }
